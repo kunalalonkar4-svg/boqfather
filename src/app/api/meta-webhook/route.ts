@@ -76,7 +76,10 @@ async function writeReply(persona: Persona, platform: string, who: string, text:
   const user = `${platform} comment by ${who || "a follower"}:\n"${text}"`;
   try {
     if (process.env.GEMINI_API_KEY) {
+      const deadline = Date.now() + 20000; // leave time for the fallback reply before Vercel's 30 s limit
       for (const model of GEMINI_MODELS()) {
+        const left = deadline - Date.now();
+        if (left < 2000) break;
         const r = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY.trim()}`,
           {
@@ -87,8 +90,13 @@ async function writeReply(persona: Persona, platform: string, who: string, text:
               contents: [{ role: "user", parts: [{ text: user }] }],
               generationConfig: { temperature: 0.6, maxOutputTokens: 4096, responseMimeType: "application/json" },
             }),
+            signal: AbortSignal.timeout(Math.min(12000, left)),
           },
-        );
+        ).catch((e) => {
+          console.error("gemini", model, "timeout/error", String(e));
+          return null;
+        });
+        if (!r) continue;
         if (!r.ok) {
           console.error("gemini", model, r.status);
           continue;
@@ -162,13 +170,25 @@ export async function GET(req: Request) {
     const key = process.env.GEMINI_API_KEY || "";
     const results: Record<string, string> = {};
     if (key) {
-      for (const model of GEMINI_MODELS()) {
-        const r = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key.trim()}`,
-          { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Say OK" }] }] }) },
-        );
-        results[model] = `${r.status} ${(await r.text()).slice(0, 120)}`;
-      }
+      // All models in parallel, 15 s each, so the check never hits Vercel's 30 s limit.
+      await Promise.all(
+        GEMINI_MODELS().map(async (model) => {
+          try {
+            const r = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key.trim()}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Say OK" }] }] }),
+                signal: AbortSignal.timeout(15000),
+              },
+            );
+            results[model as string] = `${r.status} ${(await r.text()).slice(0, 120)}`;
+          } catch (e) {
+            results[model as string] = `timeout ${String(e).slice(0, 80)}`;
+          }
+        }),
+      );
     }
     return Response.json({ token: !!TOKEN, gemini_key_len: key.length, key_has_space: key !== key.trim(), gemini: results });
   }
