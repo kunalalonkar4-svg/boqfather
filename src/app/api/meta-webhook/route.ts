@@ -22,6 +22,27 @@ const GEMINI_MODELS = () =>
     (m, i, a): m is string => !!m && a.indexOf(m) === i,
   );
 
+// Extra flash models this key can use (from Google's model list), tried when the fixed list fails.
+let extraModels: string[] | null = null;
+async function listFlashModels(key: string): Promise<string[]> {
+  if (extraModels) return extraModels;
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${key}`, {
+      signal: AbortSignal.timeout(4000),
+    });
+    const j = await r.json();
+    const fixed = GEMINI_MODELS();
+    extraModels = (j?.models || [])
+      .filter((m: any) => (m.supportedGenerationMethods || []).includes("generateContent"))
+      .map((m: any) => String(m.name || "").replace(/^models\//, ""))
+      .filter((n: string) => /flash/.test(n) && !/image|tts|audio|live|embed|thinking|exp/.test(n) && !fixed.includes(n))
+      .sort((a: string, b: string) => b.localeCompare(a, undefined, { numeric: true }));
+  } catch {
+    extraModels = [];
+  }
+  return extraModels || [];
+}
+
 type Persona = "engineer" | "devotional";
 type Out = { public_reply: string; dm_text: string };
 
@@ -77,7 +98,14 @@ async function writeReply(persona: Persona, platform: string, who: string, text:
   try {
     if (process.env.GEMINI_API_KEY) {
       const deadline = Date.now() + 20000; // leave time for the fallback reply before Vercel's 30 s limit
-      for (const model of GEMINI_MODELS()) {
+      const tried = new Set<string>();
+      const models = async function* () {
+        for (const m of GEMINI_MODELS()) yield m;
+        for (const m of (await listFlashModels(process.env.GEMINI_API_KEY!.trim())).slice(0, 4)) yield m;
+      };
+      for await (const model of models()) {
+        if (tried.has(model)) continue;
+        tried.add(model);
         const left = deadline - Date.now();
         if (left < 2000) break;
         const r = await fetch(
@@ -171,8 +199,9 @@ export async function GET(req: Request) {
     const results: Record<string, string> = {};
     if (key) {
       // All models in parallel, 15 s each, so the check never hits Vercel's 30 s limit.
+      const extra = (await listFlashModels(key.trim())).slice(0, 4);
       await Promise.all(
-        GEMINI_MODELS().map(async (model) => {
+        [...GEMINI_MODELS(), ...extra].map(async (model) => {
           try {
             const r = await fetch(
               `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key.trim()}`,
@@ -190,7 +219,13 @@ export async function GET(req: Request) {
         }),
       );
     }
-    return Response.json({ token: !!TOKEN, gemini_key_len: key.length, key_has_space: key !== key.trim(), gemini: results });
+    return Response.json({
+      token: !!TOKEN,
+      gemini_key_len: key.length,
+      key_has_space: key !== key.trim(),
+      gemini: results,
+      flash_models_available: extraModels,
+    });
   }
   if (q.get("hub.mode") === "subscribe" && q.get("hub.verify_token") === VERIFY)
     return new Response(q.get("hub.challenge") || "", { status: 200 });
