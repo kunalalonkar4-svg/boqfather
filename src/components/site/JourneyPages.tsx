@@ -1,4 +1,4 @@
-import { StagePhoto } from "./GuideLinks";
+import { StageLayout } from "./StageAside";
 import Link from "next/link";
 import { Cta, H2, Shell } from "./SeoPages";
 import { JourneyDiagram } from "./JourneyDiagrams";
@@ -223,7 +223,7 @@ function StagePage({ lang, slug }: { lang: Lang; slug: string }) {
       }
       faqs={faqs}
     >
-      <StagePhoto lang={lang} slug={s.slug} />
+      <StageLayout lang={lang} slug={s.slug}>
       {s.hold && (
         <p className="max-w-3xl rounded-[10px] border-l-4 border-amber bg-[#eef5ff] px-5 py-4 text-[16px] font-semibold leading-relaxed text-ink">
           {pick(s.hold, lang)}
@@ -266,6 +266,7 @@ function StagePage({ lang, slug }: { lang: Lang; slug: string }) {
         <Roadmap lang={lang} current={s.n} />
       </section>
       <PrevNext lang={lang} slug={slug} />
+      </StageLayout>
     </Shell>
   );
 }

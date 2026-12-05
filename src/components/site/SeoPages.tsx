@@ -32,7 +32,8 @@ import HouseCalc from "@/components/calcs/HouseCalc";
 import { CHECKLIST, CHECKLIST_COUNT, ytUrl } from "@/content/checklist";
 import { Checklist } from "./ChecklistClient";
 import { SiteFooter, SiteHeader } from "./Chrome";
-import { GuideLinks, StagePhoto } from "./GuideLinks";
+import { GuideLinks } from "./GuideLinks";
+import { StageLayout } from "./StageAside";
 import { Byline } from "./Byline";
 import { EARLIER, STAGES } from "@/content/journey";
 import { JourneyRoadmap } from "./JourneyPages";
@@ -1601,7 +1602,7 @@ export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
           </p>
         }
       >
-        <StagePhoto lang={lang} slug={tp.slug} />
+        <StageLayout lang={lang} slug={tp.slug}>
         <Paras items={tp.body} lang={lang} />
         <section className="flex max-w-3xl flex-col gap-3">
           <H2>{L(lang, "Checklist", "चेकलिस्ट")}</H2>
@@ -1668,6 +1669,7 @@ export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
           </ul>
         </section>
         <GuideNext lang={lang} slug={slug} />
+        </StageLayout>
       </Shell>
     );
   }
