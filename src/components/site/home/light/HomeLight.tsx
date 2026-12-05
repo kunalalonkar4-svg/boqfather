@@ -19,7 +19,7 @@ const btnLine =
   "inline-flex h-12 items-center justify-center rounded-[6px] border border-[#0b5f6e] bg-white bg-[linear-gradient(#0b5f6e,#0b5f6e)] bg-no-repeat bg-[length:0%_100%] transition-[background-size,color] duration-300 hover:bg-[length:100%_100%] hover:text-white px-7 text-[15px] font-semibold text-[#0b5f6e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5f6e]";
 
 /** Site checks whose video helps an owner most; each opens YouTube videos of the same work. */
-const RAIL: [number, string][] = [[2, "stage-0"], [6, "stage-1"], [7, "stage-2"], [8, "stage-3"], [9, "stage-4"], [12, "stage-5"]];
+const RAIL: [number, string][] = [[2, "plot-papers"], [6, "site-prep"], [7, "foundation"]];
 const railItems = (lang: Lang) =>
   RAIL.map(([n, img]) => {
     const e = EARLIER.find((x) => x.n === n);
@@ -139,7 +139,7 @@ export function HomeLight({ lang }: { lang: Lang }) {
                     <li key={it.slug}>
                       <Link href={langPath(lang, `house-construction-guide/${it.slug}`)} className="group flex items-center gap-3 py-2.5">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={`/home/${it.img}-m.webp`} alt="" width={112} height={64} loading="lazy" className="aspect-video w-28 shrink-0 rounded-md object-cover" />
+                        <img src={`/home/rail/${it.img}.webp`} alt="" width={112} height={64} loading="lazy" className="aspect-video w-28 shrink-0 rounded-md object-cover" />
                         <span className="min-w-0">
                           <span className={`block text-[12px] font-semibold ${teal}`}>{L(lang, `Stage ${it.n}`, `चरण ${it.n}`)}</span>
                           <span className="block text-[15px] font-semibold leading-snug group-hover:underline">{it.title}</span>
@@ -256,7 +256,7 @@ export function HomeLight({ lang }: { lang: Lang }) {
               <Card
                 img={
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={nakshaImage(n)} alt={L(lang, "Ground and first floor plan of a 30×40 ft house, with room sizes", "30×40 ft घर का ग्राउंड और पहली मंज़िल का नक्शा, कमरों के साइज़ के साथ")} width={1200} height={1600} loading="lazy" className="aspect-square w-full bg-white object-contain object-top" />
+                  <img src="/home/rail/plan-card.webp" alt={L(lang, "An engineer and a homeowner studying the house plan drawings on a plot", "इंजीनियर और घर के मालिक प्लॉट पर नक्शे के कागज़ देख रहे हैं")} width={768} height={432} loading="lazy" className="block aspect-[16/10] w-full object-cover" />
                 }
                 title={L(lang, "Already have a plan? Upload it", "नक्शा पहले से है? अपलोड करें")}
                 text={L(lang, "An AutoCAD DXF is read on your own device, free. A photo or PDF is read by AI on Pro.", "AutoCAD DXF आपके अपने डिवाइस पर पढ़ा जाता है, फ़्री। फ़ोटो या PDF प्रो में AI पढ़ता है।")}
