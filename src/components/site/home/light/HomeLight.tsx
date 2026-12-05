@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CALCULATORS } from "@/content/calculators";
-import { CHECKLIST_COUNT } from "@/content/checklist";
+import { CHECKLIST, CHECKLIST_COUNT, ytUrl } from "@/content/checklist";
 import { CITIES } from "@/content/cities";
 import { getNaksha, NAKSHE, nakshaImage, nakshaInfo, nakshaPlan } from "@/content/naksha";
 import { t } from "@/i18n/ui";
@@ -16,6 +16,13 @@ const btnYellow =
   "inline-flex h-12 items-center justify-center rounded-[6px] bg-[#fdbd2f] bg-[linear-gradient(#0b5f6e,#0b5f6e)] bg-no-repeat bg-[length:0%_100%] transition-[background-size,color] duration-300 hover:bg-[length:100%_100%] hover:text-white px-7 text-[15px] font-semibold text-[#1a1a1a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5f6e]";
 const btnLine =
   "inline-flex h-12 items-center justify-center rounded-[6px] border border-[#0b5f6e] bg-white bg-[linear-gradient(#0b5f6e,#0b5f6e)] bg-no-repeat bg-[length:0%_100%] transition-[background-size,color] duration-300 hover:bg-[length:100%_100%] hover:text-white px-7 text-[15px] font-semibold text-[#0b5f6e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5f6e]";
+
+/** Site checks whose video helps an owner most; each opens YouTube videos of the same work. */
+const VIDEO_CHECKS = ["p15", "p44", "p49", "p58", "p64", "p76"];
+const videoChecks = () =>
+  VIDEO_CHECKS.flatMap((id) =>
+    CHECKLIST.flatMap((st) => st.points.filter((pt) => pt.id === id).map((pt) => ({ pt, stage: st.title }))),
+  );
 
 function Step({ n, title, text }: { n: string; title: string; text: string }) {
   return (
@@ -225,6 +232,44 @@ export function HomeLight({ lang }: { lang: Lang }) {
                 <Card key={a} title={a} text={b} />
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* watch how it is done */}
+        <section className="bg-[#f0f7f8]" aria-labelledby="watch-title">
+          <div className={`${wrap} py-14`}>
+            <h2 id="watch-title" className={`${serif} text-[26px] font-bold leading-tight sm:text-[32px]`}>
+              {L(lang, "Watch how each check is done", "हर जांच कैसे होती है, वीडियो में देखें")}
+            </h2>
+            <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[#444]">
+              {L(
+                lang,
+                `Every one of the ${CHECKLIST_COUNT} site checks opens YouTube videos of the same work, so you can see how it should look before you tell your mason.`,
+                `सभी ${CHECKLIST_COUNT} साइट जांचों में उसी काम के YouTube वीडियो खुलते हैं, ताकि मिस्त्री को बताने से पहले आप देख सकें कि काम कैसा दिखना चाहिए।`,
+              )}
+            </p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {videoChecks().map(({ pt, stage }) => (
+                <li key={pt.id}>
+                  <a
+                    href={ytUrl(pt)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-full flex-col gap-3 rounded-[8px] border border-[#cfe0e3] bg-white p-5 transition hover:border-[#0b5f6e] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5f6e]"
+                  >
+                    <span className="text-[13px] text-[#5a6b6f]">{stage[lang]}</span>
+                    <span className="text-[17px] font-semibold leading-snug">{pt.t[lang]}</span>
+                    <span className={`mt-auto inline-flex items-center gap-2 text-[14px] font-semibold ${teal}`}>
+                      <span aria-hidden="true" className="flex h-6 w-9 items-center justify-center rounded-[5px] bg-[#c4302b] text-[10px] text-white">▶</span>
+                      {L(lang, "Watch on YouTube", "YouTube पर देखें")}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Link href={langPath(lang, "house-construction-guide/checklist")} className={`${btnLine} mt-8`}>
+              {L(lang, `See all ${CHECKLIST_COUNT} checks with videos`, `सभी ${CHECKLIST_COUNT} जांच वीडियो के साथ देखें`)}
+            </Link>
           </div>
         </section>
 
