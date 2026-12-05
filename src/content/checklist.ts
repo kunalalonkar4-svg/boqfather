@@ -512,6 +512,14 @@ export const CHECKLIST_COUNT = CHECKLIST.reduce(
   (t, s) => t + s.points.length,
   0,
 );
+/**
+ * One tap, one video: Google's "I'm Feeling Lucky" sends the visitor straight to the top-ranked YouTube
+ * video for these words (no list to scroll). A chosen `video` URL always wins over it.
+ */
 export const ytUrl = (pt: { yt?: string; video?: string }) =>
   pt.video ??
+  `https://www.google.com/search?btnI=1&q=${encodeURIComponent(`site:youtube.com/watch ${pt.yt ?? ""}`)}`;
+
+/** The plain YouTube search page for the same words (a list of videos to choose from). */
+export const ytSearchUrl = (pt: { yt?: string }) =>
   `https://www.youtube.com/results?search_query=${encodeURIComponent(pt.yt ?? "")}`;
