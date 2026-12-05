@@ -4,6 +4,7 @@ import { CALCULATORS } from "@/content/calculators";
 import { CHECKLIST, CHECKLIST_COUNT, ytUrl } from "@/content/checklist";
 import { CITIES } from "@/content/cities";
 import { getNaksha, NAKSHE, nakshaImage, nakshaInfo, nakshaPlan } from "@/content/naksha";
+import { EARLIER, STAGES } from "@/content/journey";
 import { t } from "@/i18n/ui";
 import { Lang, langPath, SITE_NAME, SITE_URL } from "@/lib/site";
 import { SiteFooter, SiteHeader } from "../../Chrome";
@@ -18,6 +19,20 @@ const btnLine =
   "inline-flex h-12 items-center justify-center rounded-[6px] border border-[#0b5f6e] bg-white bg-[linear-gradient(#0b5f6e,#0b5f6e)] bg-no-repeat bg-[length:0%_100%] transition-[background-size,color] duration-300 hover:bg-[length:100%_100%] hover:text-white px-7 text-[15px] font-semibold text-[#0b5f6e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5f6e]";
 
 /** Site checks whose video helps an owner most; each opens YouTube videos of the same work. */
+const RAIL: [number, string][] = [[2, "stage-0"], [6, "stage-1"], [7, "stage-2"], [8, "stage-3"], [9, "stage-4"], [12, "stage-5"]];
+const railItems = (lang: Lang) =>
+  RAIL.map(([n, img]) => {
+    const e = EARLIER.find((x) => x.n === n);
+    const st = STAGES.find((x) => x.n === n);
+    const it = (e ?? st)!;
+    return {
+      n,
+      img,
+      slug: it.slug,
+      title: it.short[lang],
+      line: e ? e.line[lang] : st!.time[lang],
+    };
+  });
 const VIDEO_CHECKS = ["p15", "p44", "p49", "p58", "p64", "p76"];
 const videoChecks = () =>
   VIDEO_CHECKS.flatMap((id) =>
@@ -98,8 +113,8 @@ export function HomeLight({ lang }: { lang: Lang }) {
       <SiteHeader lang={lang} altPath={langPath(lang === "en" ? "hi" : "en")} />
       <main lang={lang} className="overflow-x-clip bg-white text-ink">
         <section className="border-b border-[#dbe8eb] bg-[#f0f7f8]">
-          <div className={`${wrap} grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1.1fr_1fr]`}>
-            <div>
+          <div className={`${wrap} grid items-center gap-8 py-10 sm:py-14 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px]`}>
+            <div className="min-w-0">
               <p className={`text-[14px] font-semibold ${teal}`}>{L(lang, "Free construction tools · English & Hindi", "मुफ़्त निर्माण टूल · हिंदी और अंग्रेज़ी")}</p>
               <h1 className={`${serif} mt-3 text-[34px] leading-[1.18] [text-wrap:balance] sm:text-[48px]`}>
                 {L(lang, "House Construction Cost Calculator & Item-wise BOQ", "घर बनाने का खर्च और मटीरियल का हिसाब")}
@@ -113,15 +128,38 @@ export function HomeLight({ lang }: { lang: Lang }) {
               </div>
               <p className="mt-4 text-[14px] leading-relaxed text-body">{L(lang, "No sign-up to try · Editable rates · Planning estimates", "आज़माने के लिए साइन-अप नहीं · रेट बदलें · प्लानिंग के लिए अनुमान")}</p>
             </div>
-            <div className="overflow-hidden rounded-xl border border-[#dbe8eb] bg-white shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/elevations/gallery/e10.webp" alt={L(lang, "Realistic modern two-storey house elevation with stone cladding, illuminated jaali, glass balcony and landscaped entrance", "पत्थर की क्लैडिंग, रोशन जाली, कांच की बालकनी और गार्डन वाला मॉडर्न दो मंज़िला घर का एलिवेशन")} width={1600} height={833} fetchPriority="high" className="block aspect-[16/10] w-full object-cover" />
-              <div className="p-5">
-                <p className="text-[14px] font-semibold text-body">{L(lang, "Elevation inspiration · Sample 30×40 ft plan estimate", "एलिवेशन का उदाहरण · 30×40 ft नक्शे का सैंपल खर्च")}</p>
-                <p className={`${serif} mt-2 text-[30px] ${teal}`}>{lk(info.total)}</p>
-                <p className="mt-2 text-[14px] leading-relaxed text-body">{L(lang, "Artist impression for design inspiration. The amount is for the sample plan; the pictured finishes are not a quotation. Your area, rates and specifications change the cost.", "तस्वीर डिज़ाइन समझने के लिए है। रकम सैंपल नक्शे की है, तस्वीर में दिख रही फ़िनिशिंग का कोटेशन नहीं। एरिया, रेट और स्पेसिफिकेशन से खर्च बदलेगा।")}</p>
-                <Link href={langPath(lang, `naksha/${n.slug}`)} className={`mt-3 inline-flex min-h-11 items-center text-[16px] font-semibold underline underline-offset-4 ${teal}`}>{L(lang, "View this plan and cost", "यह नक्शा और खर्च देखें")}</Link>
+            <div className="flex min-w-0 flex-col gap-4">
+              <div className="rounded-xl border border-[#dbe8eb] bg-white p-4 shadow-sm">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 className={`${serif} text-[18px] font-bold leading-snug`}>{L(lang, "Free house-building guide", "घर बनाने की मुफ़्त गाइड")}</h2>
+                  <span className={`shrink-0 text-[13px] font-semibold ${teal}`}>{L(lang, "14 stages", "14 चरण")}</span>
+                </div>
+                <ul className="mt-3 flex flex-col divide-y divide-[#e6eef0]">
+                  {railItems(lang).map((it) => (
+                    <li key={it.slug}>
+                      <Link href={langPath(lang, `house-construction-guide/${it.slug}`)} className="group flex items-center gap-3 py-2.5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/home/${it.img}-m.webp`} alt="" width={112} height={64} loading="lazy" className="aspect-video w-28 shrink-0 rounded-md object-cover" />
+                        <span className="min-w-0">
+                          <span className={`block text-[12px] font-semibold ${teal}`}>{L(lang, `Stage ${it.n}`, `चरण ${it.n}`)}</span>
+                          <span className="block text-[15px] font-semibold leading-snug group-hover:underline">{it.title}</span>
+                          <span className="block truncate text-[13px] text-body">{it.line}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={langPath(lang, "house-construction-guide")} className={`mt-2 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 ${teal}`}>{L(lang, "See all 14 stages and the checklist", "सभी 14 चरण और चेकलिस्ट देखें")}</Link>
               </div>
+              <Link href={langPath(lang, `naksha/${n.slug}`)} className="flex items-center gap-3 rounded-xl border border-[#dbe8eb] bg-white p-3 shadow-sm">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/elevations/gallery/e10.webp" alt={L(lang, "Modern two-storey house elevation, artist impression", "मॉडर्न दो मंज़िला घर का एलिवेशन, कलाकार की कल्पना")} width={160} height={96} className="aspect-[5/3] w-28 shrink-0 rounded-md object-cover" />
+                <span className="min-w-0">
+                  <span className="block text-[13px] text-body">{L(lang, "Sample 30×40 ft plan estimate (picture is an artist impression)", "30×40 ft नक्शे का सैंपल खर्च (तस्वीर कलाकार की कल्पना है)")}</span>
+                  <span className={`${serif} block text-[22px] ${teal}`}>{lk(info.total)}</span>
+                  <span className={`block text-[14px] font-semibold underline underline-offset-4 ${teal}`}>{L(lang, "View this plan and cost", "यह नक्शा और खर्च देखें")}</span>
+                </span>
+              </Link>
             </div>
           </div>
         </section>
