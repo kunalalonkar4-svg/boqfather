@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GUIDE_BASE } from "@/content/guideTopics";
+import { STAGE_IMG } from "@/content/stageImages";
 import { Lang, langPath, type XLang } from "@/lib/site";
 
 const L = (lang: Lang, en: string, hi: string) => (lang === "hi" ? hi : en);
@@ -32,5 +33,19 @@ export function GuideLinks({ lang }: { lang: XLang }) {
         {L(l, "Full 14-stage house building guide", "घर बनाने की पूरी 14-चरण गाइड")}
       </Link>
     </section>
+  );
+}
+
+/** Photo at the top of a guide stage page. */
+export function StagePhoto({ lang, slug }: { lang: XLang; slug: string }) {
+  const it = STAGE_IMG[slug];
+  if (!it) return null;
+  const l: Lang = lang === "hi" ? "hi" : "en";
+  return (
+    <figure className="max-w-3xl overflow-hidden rounded-xl border border-line bg-white">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/home/rail/${it.file}.webp`} alt={it.alt[l]} width={800} height={450} loading="lazy" className="block aspect-video w-full object-cover" />
+      <figcaption className="px-4 py-2 text-[12.5px] text-muted">{L(l, "Illustrative image (AI-generated)", "उदाहरण के लिए तस्वीर (AI से बनी)")}</figcaption>
+    </figure>
   );
 }

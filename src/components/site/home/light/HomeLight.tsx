@@ -5,6 +5,7 @@ import { CHECKLIST, CHECKLIST_COUNT, ytUrl } from "@/content/checklist";
 import { CITIES } from "@/content/cities";
 import { getNaksha, NAKSHE, nakshaImage, nakshaInfo, nakshaPlan } from "@/content/naksha";
 import { EARLIER, STAGES } from "@/content/journey";
+import { STAGE_IMG } from "@/content/stageImages";
 import { t } from "@/i18n/ui";
 import { Lang, langPath, SITE_NAME, SITE_URL } from "@/lib/site";
 import { SiteFooter, SiteHeader } from "../../Chrome";
@@ -208,6 +209,34 @@ export function HomeLight({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* 14 stages */}
+        <section className="bg-white" aria-labelledby="stages-title">
+          <div className={`${wrap} py-12 sm:py-14`}>
+            <h2 id="stages-title" className={`${serif} text-[26px] font-bold leading-tight sm:text-[32px]`}>{L(lang, "The 14 stages of building a house", "घर बनाने के 14 चरण")}</h2>
+            <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-body">{L(lang, "Each stage has a guide page with what to know, what to check before you move on, common mistakes and videos.", "हर चरण के गाइड पेज पर जानने की बातें, आगे बढ़ने से पहले की जांच, आम गलतियां और वीडियो हैं।")}</p>
+            <ol className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {[...EARLIER, ...STAGES].sort((a, b) => a.n - b.n).map((it) => {
+                const im = STAGE_IMG[it.slug];
+                return (
+                  <li key={it.slug}>
+                    <Link href={langPath(lang, `house-construction-guide/${it.slug}`)} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#dbe8eb] bg-white transition hover:border-[#0b5f6e] hover:shadow-md">
+                      {im && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={`/home/rail/${im.file}.webp`} alt={im.alt[lang]} width={800} height={450} loading="lazy" className="aspect-video w-full object-cover" />
+                      )}
+                      <span className="flex flex-1 flex-col gap-0.5 p-3">
+                        <span className={`text-[12px] font-semibold ${teal}`}>{L(lang, `Stage ${it.n}`, `चरण ${it.n}`)}</span>
+                        <span className="text-[15px] font-semibold leading-snug group-hover:underline">{it.short[lang]}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+            <Link href={langPath(lang, "house-construction-guide")} className={`${btnLine} mt-8`}>{L(lang, "Open the full guide", "पूरी गाइड खोलें")}</Link>
+          </div>
         </section>
 
         {/* watch how it is done */}
