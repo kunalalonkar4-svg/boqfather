@@ -19,7 +19,7 @@ const btnLine =
   "inline-flex h-12 items-center justify-center rounded-[6px] border border-[#0b5f6e] bg-white bg-[linear-gradient(#0b5f6e,#0b5f6e)] bg-no-repeat bg-[length:0%_100%] transition-[background-size,color] duration-300 hover:bg-[length:100%_100%] hover:text-white px-7 text-[15px] font-semibold text-[#0b5f6e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5f6e]";
 
 /** Site checks whose video helps an owner most; each opens YouTube videos of the same work. */
-const RAIL: [number, string][] = [[2, "plot-papers"], [6, "site-prep"], [7, "foundation"]];
+const RAIL: [number, string][] = [[2, "plot-papers"], [6, "site-prep"], [7, "foundation"], [8, "slab"], [9, "brickwork"], [12, "plaster"]];
 const railItems = (lang: Lang) =>
   RAIL.map(([n, img]) => {
     const e = EARLIER.find((x) => x.n === n);
