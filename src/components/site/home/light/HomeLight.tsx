@@ -195,7 +195,7 @@ export function HomeLight({ lang }: { lang: Lang }) {
               <Card
                 img={
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src="/home/plan-35x50.webp" alt={L(lang, "A coloured 35×50 ft floor plan, ground and first floor, east facing", "35×50 ft का रंगीन नक्शा, ग्राउंड और पहली मंज़िल, पूर्व-मुखी")} width={1200} height={1600} loading="lazy" className="aspect-square w-full object-cover object-top" />
+                  <img src={nakshaImage(n)} alt={L(lang, "Ground and first floor plan of a 30×40 ft house, with room sizes", "30×40 ft घर का ग्राउंड और पहली मंज़िल का नक्शा, कमरों के साइज़ के साथ")} width={1200} height={1600} loading="lazy" className="aspect-square w-full bg-white object-contain object-top" />
                 }
                 title={L(lang, "Already have a plan? Upload it", "नक्शा पहले से है? अपलोड करें")}
                 text={L(lang, "An AutoCAD DXF is read on your own device, free. A photo or PDF is read by AI on Pro.", "AutoCAD DXF आपके अपने डिवाइस पर पढ़ा जाता है, फ़्री। फ़ोटो या PDF प्रो में AI पढ़ता है।")}
@@ -207,7 +207,7 @@ export function HomeLight({ lang }: { lang: Lang }) {
               <Card
                 img={
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src="/home/house-estimate.webp" alt={L(lang, "Front view of a 30×40 ft G+1 house with its sample estimate of ₹25.9 lakh", "30×40 ft G+1 घर का फ़्रंट व्यू, ₹25.9 लाख के सैंपल एस्टिमेट के साथ")} width={1400} height={781} loading="lazy" className="block h-auto w-full" />
+                  <img src="/elevations/gallery/e03.webp" alt={L(lang, "Front elevation of a modern two-storey house, artist impression", "मॉडर्न दो मंज़िला घर का फ़्रंट एलिवेशन, कलाकार की कल्पना")} width={1400} height={781} loading="lazy" className="block aspect-[16/10] w-full object-cover" />
                 }
                 title={L(lang, "No plan yet? Pick one", "नक्शा नहीं है? चुनें")}
                 text={L(lang, "Scaled plans with room sizes, a front elevation and a Vastu chart, for common plot sizes.", "आम प्लॉट साइज़ के लिए नाप वाले नक्शे, कमरों के साइज़, फ़्रंट एलिवेशन और वास्तु चार्ट के साथ।")}
@@ -221,7 +221,7 @@ export function HomeLight({ lang }: { lang: Lang }) {
                     <div><dt className="text-muted">{L(lang, "Rooms", "कमरे")}</dt><dd className="font-semibold">{info.bhk} BHK · G+1</dd></div>
                     <div><dt className="text-muted">{L(lang, "Built-up", "बिल्ट-अप")}</dt><dd className="font-semibold tabular-nums">{Math.round(info.builtUp).toLocaleString("en-IN")} sq ft</dd></div>
                     <div><dt className="text-muted">{L(lang, "Per sq ft", "प्रति sq ft")}</dt><dd className="font-semibold tabular-nums">₹{Math.round(res.perSqft).toLocaleString("en-IN")}</dd></div>
-                    <div><dt className="text-muted">{L(lang, "Sample estimate", "सैंपल एस्टिमेट")}</dt><dd className="font-semibold tabular-nums text-[#0b5f6e]">{lk(info.total)}</dd></div>
+                    <div><dt className="text-muted">{L(lang, "Basic to Premium", "बेसिक से प्रीमियम")}</dt><dd className="font-semibold tabular-nums text-[#0b5f6e]">₹{(info.basic / 1e5).toFixed(1)}–{(info.premium / 1e5).toFixed(1)} {L(lang, "lakh", "लाख")}</dd></div>
                     <div><dt className="text-muted">{L(lang, "Vastu", "वास्तु")}</dt><dd className="font-semibold tabular-nums">{info.vastu.pct}%</dd></div>
                   </dl>
                   <ul className="flex flex-col gap-2">
