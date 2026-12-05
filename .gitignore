@@ -42,3 +42,8 @@ next-env.d.ts
 .netlify/
 
 !.env.example
+
+# Cloudflare / OpenNext
+.open-next
+.wrangler
+.dev.vars
