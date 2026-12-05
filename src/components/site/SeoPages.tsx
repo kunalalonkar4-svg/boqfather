@@ -752,24 +752,24 @@ const sqftCost = (n: number) =>
 export const sqftTitle = (n: number, lang: Lang) =>
   L(
     lang,
-    `${num(n)} sq ft House Construction Cost in India (2026): Material & Labour`,
-    `${num(n)} sq ft घर बनाने का खर्च (2026): सीमेंट, सरिया, मज़दूरी`,
+    `${n} sq ft House Construction Cost in India (2026): Material & Labour`,
+    `${n} sq ft घर बनाने का खर्च (2026): सीमेंट, सरिया, मज़दूरी`,
   );
 /** Short search-result title (under ~60 chars) with the rupee figure up front. */
 export const sqftMetaTitle = (n: number, lang: Lang) => {
   const s = sqftCost(n)[1];
   return L(
     lang,
-    `${num(n)} sq ft House Construction Cost: ${lakh(s.v.total, "en")} (2026)`,
-    `${num(n)} sq ft घर बनाने का खर्च: ${lakh(s.v.total, "hi")} (2026)`,
+    `${n} sq ft House Construction Cost: ${lakh(s.v.total, "en")} (2026)`,
+    `${n} sq ft घर बनाने का खर्च: ${lakh(s.v.total, "hi")} (2026)`,
   );
 };
 export const sqftDescription = (n: number, lang: Lang) => {
   const [b, s, p] = sqftCost(n);
   return L(
     lang,
-    `Cost to build a ${num(n)} sq ft house: about ${lakh(s.v.total, "en")} at standard finish (${lakh(b.v.total, "en")}–${lakh(p.v.total, "en")}). Cement bags, steel kg, sand, aggregate and bricks needed, stage-wise cost and time.`,
-    `${num(n)} sq ft घर बनाने का खर्च: स्टैंडर्ड फ़िनिश में लगभग ${lakh(s.v.total, "hi")} (${lakh(b.v.total, "hi")}–${lakh(p.v.total, "hi")})। कितनी सीमेंट बोरी, सरिया, रेत, गिट्टी और ईंट लगेगी, स्टेज-वार खर्च और समय।`,
+    `Cost to build a ${n} sq ft house: about ${lakh(s.v.total, "en")} at standard finish (${lakh(b.v.total, "en")}–${lakh(p.v.total, "en")}). Cement bags, steel kg, sand, aggregate and bricks needed, stage-wise cost and time.`,
+    `${n} sq ft घर बनाने का खर्च: स्टैंडर्ड फ़िनिश में लगभग ${lakh(s.v.total, "hi")} (${lakh(b.v.total, "hi")}–${lakh(p.v.total, "hi")})। कितनी सीमेंट बोरी, सरिया, रेत, गिट्टी और ईंट लगेगी, स्टेज-वार खर्च और समय।`,
   );
 };
 
@@ -786,7 +786,7 @@ function SqftLinks({ lang, current }: { lang: Lang; current?: number }) {
       <LinkGrid
         links={SQFT_SIZES.map((n) => ({
           href: langPath(lang, `house-construction-cost/${sqftSlug(n)}`),
-          title: `${num(n)} sq ft`,
+          title: `${n} sq ft`,
           sub: lakh(sqftCost(n)[1].v.total, lang),
           current: n === current,
         }))}
@@ -813,8 +813,8 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
     {
       q: L(
         lang,
-        `What is the cost of constructing a ${num(n)} sq ft house?`,
-        `${num(n)} sq ft घर बनाने में कितना खर्च आता है?`,
+        `What is the cost of constructing a ${n} sq ft house? (${n} sq ft ghar banane me kitna kharcha aata hai)`,
+        `${n} sq ft घर बनाने में कितना खर्च आता है?`,
       ),
       a: L(
         lang,
@@ -825,8 +825,8 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
     {
       q: L(
         lang,
-        `How many cement bags are needed for ${num(n)} sq ft?`,
-        `${num(n)} sq ft में कितनी बोरी सीमेंट लगेगी?`,
+        `How many cement bags are needed for ${n} sq ft? (${n} sq ft me kitni bori cement lagegi)`,
+        `${n} sq ft में कितनी बोरी सीमेंट लगेगी?`,
       ),
       a: L(
         lang,
@@ -837,8 +837,8 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
     {
       q: L(
         lang,
-        `How much steel is needed for ${num(n)} sq ft?`,
-        `${num(n)} sq ft में कितना सरिया लगेगा?`,
+        `How much steel is needed for ${n} sq ft? (${n} sq ft me kitna sariya lagega)`,
+        `${n} sq ft में कितना सरिया लगेगा?`,
       ),
       a: L(
         lang,
@@ -849,25 +849,25 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
     {
       q: L(
         lang,
-        `Is ${num(n)} sq ft the plot size or the built-up area?`,
-        `${num(n)} sq ft प्लॉट का साइज़ है या बिल्ट-अप एरिया?`,
+        `Is ${n} sq ft the plot size or the built-up area?`,
+        `${n} sq ft प्लॉट का साइज़ है या बिल्ट-अप एरिया?`,
       ),
       a: L(
         lang,
-        `These figures are for ${num(n)} sq ft of built-up area — the total covered floor area of all floors, measured to the outside of the walls. A G+1 house of ${num(n / 2)} sq ft per floor is also ${num(n)} sq ft.`,
-        `ये आंकड़े ${num(n)} sq ft बिल्ट-अप एरिया के हैं — सभी मंज़िलों का कुल ढका हुआ एरिया, दीवारों के बाहर तक नापा हुआ। ${num(n / 2)} sq ft प्रति मंज़िल का G+1 घर भी ${num(n)} sq ft ही है।`,
+        `These figures are for ${n} sq ft of built-up area — the total covered floor area of all floors, measured to the outside of the walls. A G+1 house of ${num(n / 2)} sq ft per floor is also ${n} sq ft.`,
+        `ये आंकड़े ${n} sq ft बिल्ट-अप एरिया के हैं — सभी मंज़िलों का कुल ढका हुआ एरिया, दीवारों के बाहर तक नापा हुआ। ${num(n / 2)} sq ft प्रति मंज़िल का G+1 घर भी ${n} sq ft ही है।`,
       ),
     },
     {
       q: L(
         lang,
-        `How much is the labour cost for ${num(n)} sq ft?`,
-        `${num(n)} sq ft की मज़दूरी कितनी होगी?`,
+        `How much is the labour cost for ${n} sq ft?`,
+        `${n} sq ft की मज़दूरी कितनी होगी?`,
       ),
       a: L(
         lang,
-        `Labour is about 30% of the total: roughly ${lakh(s.total * 0.3, "en")} for ${num(n)} sq ft at standard finish.`,
-        `मज़दूरी कुल खर्च का लगभग 30% होती है: स्टैंडर्ड फ़िनिश में ${num(n)} sq ft के लिए लगभग ${lakh(s.total * 0.3, "hi")}।`,
+        `Labour is about 30% of the total: roughly ${lakh(s.total * 0.3, "en")} for ${n} sq ft at standard finish.`,
+        `मज़दूरी कुल खर्च का लगभग 30% होती है: स्टैंडर्ड फ़िनिश में ${n} sq ft के लिए लगभग ${lakh(s.total * 0.3, "hi")}।`,
       ),
     },
   ];
@@ -880,7 +880,7 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
           name: L(lang, "Construction cost", "निर्माण खर्च"),
           path: "house-construction-cost",
         },
-        { name: `${num(n)} sq ft` },
+        { name: `${n} sq ft` },
       ]}
       h1={sqftTitle(n, lang)}
       faqs={faqs}
@@ -888,8 +888,8 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
         <p>
           {L(
             lang,
-            `Building ${num(n)} sq ft of built-up area costs about ${lakh(s.total, "en")} at standard finish — ${inr(s.ratePerSqft)} per sq ft, material and labour together, in a tier-2 city in 2026. Below: cost by finish level, the material you will buy, what each stage costs, and a calculator to change area, floors and city.`,
-            `${num(n)} sq ft बिल्ट-अप बनाने में स्टैंडर्ड फ़िनिश में लगभग ${lakh(s.total, "hi")} लगते हैं — ${inr(s.ratePerSqft)} per sq ft, सामग्री और मज़दूरी मिलाकर, 2026 में टियर-2 शहर में। नीचे: फ़िनिश के हिसाब से खर्च, ख़रीदनी पड़ने वाली सामग्री, हर स्टेज का खर्च, और एरिया, मंज़िल और शहर बदलने के लिए कैलकुलेटर।`,
+            `Building ${n} sq ft of built-up area costs about ${lakh(s.total, "en")} at standard finish — ${inr(s.ratePerSqft)} per sq ft, material and labour together, in a tier-2 city in 2026. Below: cost by finish level, the material you will buy, what each stage costs, and a calculator to change area, floors and city.`,
+            `${n} sq ft बिल्ट-अप बनाने में स्टैंडर्ड फ़िनिश में लगभग ${lakh(s.total, "hi")} लगते हैं — ${inr(s.ratePerSqft)} per sq ft, सामग्री और मज़दूरी मिलाकर, 2026 में टियर-2 शहर में। नीचे: फ़िनिश के हिसाब से खर्च, ख़रीदनी पड़ने वाली सामग्री, हर स्टेज का खर्च, और एरिया, मंज़िल और शहर बदलने के लिए कैलकुलेटर।`,
           )}
         </p>
       }
@@ -933,8 +933,8 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
         <H2>
           {L(
             lang,
-            `Material for a ${num(n)} sq ft house`,
-            `${num(n)} sq ft घर की सामग्री`,
+            `Material for a ${n} sq ft house`,
+            `${n} sq ft घर की सामग्री`,
           )}
         </H2>
         <Table
@@ -985,8 +985,8 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
           <H2>
             {L(
               lang,
-              `House plans close to ${num(n)} sq ft`,
-              `${num(n)} sq ft के आसपास के घर के नक्शे`,
+              `House plans close to ${n} sq ft`,
+              `${n} sq ft के आसपास के घर के नक्शे`,
             )}
           </H2>
           <LinkGrid

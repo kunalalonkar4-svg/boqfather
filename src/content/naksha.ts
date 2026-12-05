@@ -141,11 +141,12 @@ const kindName = (k: NakshaKind, lang: "en" | "hi") =>
       : "House Plan";
 
 export function nakshaTitle(n: Naksha, lang: "en" | "hi") {
-  const s = `${n.plot.w}×${n.plot.d}`;
+  // "x" (not "×") because that is how people type plot sizes in search
+  const s = `${n.plot.w}x${n.plot.d}`;
   const f = FACING_NAME[n.facing];
   return lang === "hi"
     ? `${s} ${f.hi} ${kindName(n.kind, "hi")} (वास्तु अनुसार)`
-    : `${s} ${f.en} ${kindName(n.kind, "en")} as per Vastu`;
+    : `${s} ${kindName(n.kind, "en")} ${f.en} as per Vastu`;
 }
 
 /** Hinglish line people actually type, used in the page so Roman-script searches match. */
