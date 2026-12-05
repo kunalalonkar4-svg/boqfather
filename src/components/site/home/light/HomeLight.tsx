@@ -293,6 +293,24 @@ export function HomeLight({ lang }: { lang: Lang }) {
                 cta={L(lang, "Upload my plan", "अपना नक्शा अपलोड करें")}
               >
                 <ul className="mt-1 flex flex-col gap-1"><Tick>{L(lang, "DXF is free", "DXF फ़्री है")}</Tick><Tick>{L(lang, "You check every room", "हर कमरा आप जांचते हैं")}</Tick><Tick>{L(lang, "Opens straight in the BOQ", "सीधे BOQ में खुलता है")}</Tick></ul>
+                <div className="mt-2 flex flex-1 flex-col justify-end gap-4">
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-[6px] bg-[#f3f4f5] p-3 text-[13px]">
+                    <div><dt className="text-muted">{L(lang, "AutoCAD DXF", "AutoCAD DXF")}</dt><dd className="font-semibold">{L(lang, "Free · read on your device", "फ़्री · आपके डिवाइस पर")}</dd></div>
+                    <div><dt className="text-muted">{L(lang, "Photo or PDF", "फ़ोटो या PDF")}</dt><dd className="font-semibold">{L(lang, "Pro · AI reads it", "प्रो · AI पढ़ता है")}</dd></div>
+                  </dl>
+                  <ol className="flex flex-col gap-3 text-[14px] leading-relaxed text-body">
+                    {[
+                      [L(lang, "Upload your plan", "अपना नक्शा अपलोड करें"), L(lang, "Floor-wise, with room names and sizes.", "मंज़िल के हिसाब से, कमरों के नाम और साइज़ के साथ।")],
+                      [L(lang, "Check every room", "हर कमरा जांचें"), L(lang, "Fix any name or size that was read wrongly.", "जो नाम या साइज़ गलत पढ़ा गया हो, ठीक करें।")],
+                      [L(lang, "Open the BOQ", "BOQ खोलें"), L(lang, "See quantities, change rates, download for your contractor.", "मात्रा देखें, रेट बदलें, ठेकेदार के लिए डाउनलोड करें।")],
+                    ].map(([t, d], k) => (
+                      <li key={t} className="flex gap-3">
+                        <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0b5f6e] text-[12px] font-bold text-white">{k + 1}</span>
+                        <span><span className="block font-semibold text-ink">{t}</span>{d}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </Card>
               <Card
                 img={
