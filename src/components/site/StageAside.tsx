@@ -125,14 +125,48 @@ function Panel({ ok, children, label }: { ok: boolean; children: ReactNode; labe
   );
 }
 
+type Cap = { alt: { en: string; hi: string }; wrong: { en: string; hi: string }; right: { en: string; hi: string } };
+const RW_CAPTION: Record<string, Cap> = {
+  "construction-budget": { alt: { en: "Wrong vs right construction budget", hi: "बजट: ग़लत बनाम सही" }, wrong: { en: "only the building cost counted, owner worried", hi: "सिर्फ़ मकान का खर्च गिना, टेंशन" }, right: { en: "land, papers, building, interiors and a reserve all counted", hi: "प्लॉट, कागज़, मकान, इंटीरियर और रिज़र्व सब गिने" } },
+  "land-documents": { alt: { en: "Wrong vs right land check", hi: "प्लॉट जाँच: ग़लत बनाम सही" }, wrong: { en: "only loose papers, boundary not matching the neighbour", hi: "सिर्फ़ खुले कागज़, सीमा पड़ोसी से मेल नहीं खाती" }, right: { en: "plot measured on site and papers checked and stamped", hi: "प्लॉट साइट पर नपा और कागज़ जाँचे व मुहर लगे" } },
+  "building-approvals": { alt: { en: "Wrong vs right setback", hi: "सेटबैक: ग़लत बनाम सही" }, wrong: { en: "building built past the marked boundary line", hi: "इमारत तय सीमा रेखा के बाहर तक बना दी" }, right: { en: "building inside the marked setback lines as per the sanctioned map", hi: "मंज़ूर नक्शे के हिसाब से सीमा रेखा के अंदर बनी इमारत" } },
+  "house-planning": { alt: { en: "Wrong vs right house planning", hi: "प्लानिंग: ग़लत बनाम सही" }, wrong: { en: "columns not in one line, toilets scattered", hi: "कॉलम एक सीध में नहीं, टॉयलेट बिखरे हुए" }, right: { en: "columns in line floor over floor, toilets and kitchen stacked, dimensioned plan", hi: "कॉलम हर मंज़िल पर एक सीध में, टॉयलेट-किचन ऊपर-नीचे, नाप वाला नक्शा" } },
+  "contractor-agreement": { alt: { en: "Wrong vs right contractor payment", hi: "ठेकेदार भुगतान: ग़लत बनाम सही" }, wrong: { en: "big cash advance, nothing in writing", hi: "बड़ा नक़द एडवांस, लिखा-पढ़ी कुछ नहीं" }, right: { en: "signed agreement and payment stage by stage after checking the work", hi: "साइन किया एग्रीमेंट और काम जाँचकर चरण-दर-चरण भुगतान" } },
+  "house-construction-site-preparation": { alt: { en: "Wrong vs right plinth level and layout", hi: "प्लिंथ लेवल और लेआउट: ग़लत बनाम सही" }, wrong: { en: "plinth below road level, rain water enters", hi: "प्लिंथ सड़क से नीचे, बारिश का पानी अंदर आता है" }, right: { en: "plinth above road level, marked layout with equal diagonals", hi: "प्लिंथ सड़क से ऊपर, बराबर विकर्ण वाला मार्किंग" } },
+  "house-foundation-construction-steps": { alt: { en: "Wrong vs right footing", hi: "फ़ुटिंग: ग़लत बनाम सही" }, wrong: { en: "steel lying in muddy water, no PCC bed", hi: "सरिया कीचड़ वाले पानी में, PCC नहीं" }, right: { en: "PCC bed, cover blocks under steel, dry pit, curing with wet bags", hi: "PCC बेड, सरिये के नीचे कवर ब्लॉक, सूखा गड्ढा, गीले बोरे से क्योरिंग" } },
+  "rcc-column-beam-slab-construction-steps": { alt: { en: "Wrong vs right beam-column joint", hi: "बीम-कॉलम जोड़: ग़लत बनाम सही" }, wrong: { en: "wide stirrup spacing, honeycomb, pipe cutting steel", hi: "स्टिरप दूर-दूर, कंक्रीट में छेद, पाइप सरिये को काट रहा" }, right: { en: "close stirrups at the joint, staggered laps, tight props, sleeve for the pipe", hi: "जोड़ पर पास-पास स्टिरप, लैप आगे-पीछे, मज़बूत प्रॉप, पाइप के लिए स्लीव" } },
+  "brick-wall-construction-checklist": { alt: { en: "Wrong vs right brickwork", hi: "ईंट की दीवार: ग़लत बनाम सही" }, wrong: { en: "joints in one line, thick mortar, short lintel bearing", hi: "जोड़ एक सीध में, मोटा मसाला, लिंटल का सहारा कम" }, right: { en: "staggered bricks, even thin joints, plumb checked, full lintel bearing", hi: "ईंटें आगे-पीछे, बराबर पतले जोड़, साहुल से जाँच, लिंटल का पूरा सहारा" } },
+  "terrace-waterproofing-roof-slab-steps": { alt: { en: "Wrong vs right terrace waterproofing", hi: "छत वॉटरप्रूफिंग: ग़लत बनाम सही" }, wrong: { en: "water stands, crack, stain on the ceiling below", hi: "पानी जमता है, दरार, नीचे छत पर दाग" }, right: { en: "slope to outlet, membrane turned up the parapet, water test done", hi: "आउटलेट की ओर ढाल, पैरापेट तक मेम्ब्रेन, पानी भरकर टेस्ट" } },
+  "house-electrical-plumbing-checklist-before-plaster": { alt: { en: "Wrong vs right wiring and pipes", hi: "वायरिंग-पाइप: ग़लत बनाम सही" }, wrong: { en: "wall broken roughly, loose wires, pipe without slope", hi: "दीवार बेढंगी तोड़ी, खुले तार, बिना ढाल का पाइप" }, right: { en: "neat cut chase, wires in conduit, earthing, sloping waste pipe, pressure test", hi: "सीधी कटी चेज़, कंड्यूट में तार, अर्थिंग, ढाल वाला पाइप, प्रेशर टेस्ट" } },
+  "plaster-flooring-tiles-doors-windows-checklist": { alt: { en: "Wrong vs right bathroom tiling", hi: "बाथरूम टाइल: ग़लत बनाम सही" }, wrong: { en: "tile on blobs of mortar, hollow gaps, water standing", hi: "टाइल मसाले के गुटकों पर, नीचे खाली जगह, पानी जमा" }, right: { en: "full adhesive bed, slope to drain, waterproofing turned up the wall", hi: "पूरी सतह पर चिपकाने वाला मसाला, नाली की ओर ढाल, दीवार तक वॉटरप्रूफिंग" } },
+  "house-painting-finishing-steps": { alt: { en: "Wrong vs right wall paint", hi: "दीवार पेंट: ग़लत बनाम सही" }, wrong: { en: "damp wall, peeling and blistering paint", hi: "नम दीवार, पेंट उखड़ रहा और फफोले" }, right: { en: "dry plaster, putty, primer, then two coats of paint", hi: "सूखा प्लास्टर, पुट्टी, प्राइमर, फिर दो कोट पेंट" } },
+  "house-handover-completion-certificate-checklist": { alt: { en: "Wrong vs right house handover", hi: "हैंडओवर: ग़लत बनाम सही" }, wrong: { en: "full payment first, defect list ignored", hi: "पहले पूरा पैसा, कमियों की लिस्ट अनदेखी" }, right: { en: "snag list cleared, completion certificate, some money held back, then keys", hi: "कमियाँ ठीक, कंप्लीशन सर्टिफ़िकेट, कुछ रकम रोककर, फिर चाबी" } },
+};
+
 export function RightWrong({ lang, slug }: { lang: XLang; slug: string }) {
   const d = STAGE_COMPARE[slug];
   if (!d) return null;
   const l: Lang = lang === "hi" ? "hi" : "en";
-  const sk = d.sketch ? sketchPair(d.sketch) : null;
+  const cap = RW_CAPTION[slug];
+  const sk = !cap && d.sketch ? sketchPair(d.sketch) : null;
   return (
     <section aria-label={L(l, "Right and wrong at a glance", "सही और ग़लत, एक नज़र में")} className="rounded-xl border border-line bg-white p-4">
       <h2 className="font-display text-[19px] font-extrabold leading-snug tracking-tight">{L(l, "Right and wrong at a glance", "सही और ग़लत, एक नज़र में")}</h2>
+      {cap && (
+        <figure className="mt-3">
+          <a href={`/home/rw/${slug}.webp`} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg border border-line">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/home/rw/${slug}.webp`} alt={cap.alt[l]} width={1200} height={751} loading="lazy" className="h-auto w-full" />
+          </a>
+          <figcaption className="mt-1.5 text-[12.5px] leading-snug text-muted">
+            <span className="font-bold text-[#c2342b]">{L(l, "Left (red ✗): ", "बायीं ओर (लाल ✗): ")}</span>{cap.wrong[l]}
+            <br />
+            <span className="font-bold text-[#1f8a4c]">{L(l, "Right (green ✓): ", "दायीं ओर (हरा ✓): ")}</span>{cap.right[l]}
+            <br />
+            <span className="text-[11.5px]">{L(l, "Tap the picture to see it bigger. Illustration (AI-generated), not to scale.", "बड़ा देखने के लिए फ़ोटो पर टैप करें। समझाने के लिए चित्र (AI से बना), नाप के अनुसार नहीं।")}</span>
+          </figcaption>
+        </figure>
+      )}
       {sk && (
         <div className="mt-3 grid grid-cols-2 gap-3">
           <Panel ok label={L(l, "Right", "सही")}>{sk[0]}</Panel>
