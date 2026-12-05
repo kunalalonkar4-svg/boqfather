@@ -352,10 +352,10 @@ export const QUESTIONS: QuestionPage[] = [
     faq: faq("How much cement and steel"),
     title: {
       en: "Cement and Steel Needed for a 1000 Sq Ft House",
-      hi: "1000 sq ft घर में कितना सीमेंट और सरिया लगता है",
+      hi: "1000 स्क्वायर फीट में कितना सरिया और सीमेंट लगेगा",
     },
     description: {
-      en: "How many cement bags and how much steel a 1000 sq ft house needs, with sand, aggregate and bricks — thumb rule and the plan-based way.",
+      en: "How many cement bags and how much steel a 1000 sq ft house needs (1000 sq ft me kitna sariya lagega), with sand, aggregate and bricks — thumb rule and the plan-based way.",
       hi: "1000 sq ft घर में कितनी बोरी सीमेंट और कितना सरिया लगता है, रेत, गिट्टी और ईंट के साथ — थंब रूल से और नक्शे से।",
     },
     body: [

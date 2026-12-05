@@ -761,15 +761,15 @@ export const sqftMetaTitle = (n: number, lang: Lang) => {
   return L(
     lang,
     `${n} sq ft House Construction Cost: ${lakh(s.v.total, "en")} (2026)`,
-    `${n} sq ft घर बनाने का खर्च: ${lakh(s.v.total, "hi")} (2026)`,
+    `${n} स्क्वायर फीट मकान बनाने का खर्चा: ${lakh(s.v.total, "hi")} (2026)`,
   );
 };
 export const sqftDescription = (n: number, lang: Lang) => {
   const [b, s, p] = sqftCost(n);
   return L(
     lang,
-    `Cost to build a ${n} sq ft house: about ${lakh(s.v.total, "en")} at standard finish (${lakh(b.v.total, "en")}–${lakh(p.v.total, "en")}). Cement bags, steel kg, sand, aggregate and bricks needed, stage-wise cost and time.`,
-    `${n} sq ft घर बनाने का खर्च: स्टैंडर्ड फ़िनिश में लगभग ${lakh(s.v.total, "hi")} (${lakh(b.v.total, "hi")}–${lakh(p.v.total, "hi")})। कितनी सीमेंट बोरी, सरिया, रेत, गिट्टी और ईंट लगेगी, स्टेज-वार खर्च और समय।`,
+    `A ${n} sq ft (${n} square feet) house costs about ${lakh(s.v.total, "en")} to build (${lakh(b.v.total, "en")}–${lakh(p.v.total, "en")} by finish). Cement, steel, sand, bricks and stage-wise cost.`,
+    `${n} स्क्वायर फीट (sq ft) मकान बनाने का खर्चा: लगभग ${lakh(s.v.total, "hi")} (${lakh(b.v.total, "hi")}–${lakh(p.v.total, "hi")})। सीमेंट, सरिया, रेत, ईंट और स्टेज-वार खर्च।`,
   );
 };
 
