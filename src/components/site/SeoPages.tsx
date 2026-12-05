@@ -32,6 +32,7 @@ import HouseCalc from "@/components/calcs/HouseCalc";
 import { CHECKLIST, CHECKLIST_COUNT, ytUrl } from "@/content/checklist";
 import { Checklist } from "./ChecklistClient";
 import { SiteFooter, SiteHeader } from "./Chrome";
+import { GuideLinks } from "./GuideLinks";
 import { Byline } from "./Byline";
 import { EARLIER, STAGES } from "@/content/journey";
 import { JourneyRoadmap } from "./JourneyPages";
@@ -158,6 +159,7 @@ export function Shell({
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-12">
         <div className="flex flex-col gap-14">{children}</div>
         {isGuide && <GuideRoadmap lang={lang} path={path} />}
+        {!isGuide && (path.startsWith("house-construction-cost") || path.startsWith("house-plan")) && <GuideLinks lang={lang} />}
         <aside className="mt-12 flex max-w-3xl items-start gap-4 rounded-xl border border-line bg-white p-5">
           <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-night text-[15px] font-extrabold text-white">KA</span>
           <p className="text-[14px] leading-relaxed text-body">
