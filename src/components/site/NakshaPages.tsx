@@ -320,6 +320,7 @@ export function NakshaPage({ lang, slug }: { lang: Lang; slug: string }) {
 
   return (
     <Shell
+      byline
       lang={lang}
       path={`${BASE}/${slug}`}
       crumbs={[
@@ -666,6 +667,7 @@ export function GajPage({ lang, slug }: { lang: Lang; slug: string }) {
   const list = NAKSHE.filter((n) => g.plots.includes(n.plot));
   return (
     <Shell
+      byline
       lang={lang}
       path={`${BASE}/gaj/${slug}`}
       crumbs={[

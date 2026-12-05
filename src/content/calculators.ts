@@ -47,7 +47,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "House Construction Cost Calculator India (2026) | Guniyo",
       metaDescription:
-        "Calculate house construction cost in India from built-up area, floors, city and quality. Get cement, steel, sand, bricks, stage-wise cost, payment schedule and a PDF report.",
+        "Free tool to calculate house construction cost in India from built-up area, floors, city and quality. Get cement, steel, sand, bricks, stage-wise cost, payment schedule and a PDF report.",
       intro:
         "Enter the built-up area, floors, location and quality. You get the total cost, cost per sqft, material quantities by thumb rule, cost by construction stage and a suggested payment schedule.",
       faqs: [
@@ -114,7 +114,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "Concrete Calculator: Cement, Sand, Aggregate (M20) | Guniyo",
       metaDescription:
-        "Find cement bags, sand and aggregate for M5 to M25 concrete. Enter slab, beam, column or footing size in metre or feet. Step-by-step working with the 1.54 dry volume factor.",
+        "Free tool to find cement bags, sand and aggregate for M5 to M25 concrete. Enter slab, beam, column or footing size in metre or feet. Step-by-step working with the 1.54 dry volume factor.",
       intro:
         "Enter the size of the slab, beam, column or footing and choose the mix. The calculator applies the 1.54 dry volume factor and shows cement bags, sand and aggregate in m³ and cft.",
       faqs: [
@@ -173,7 +173,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "Brick Calculator: How Many Bricks in a Wall | Guniyo",
       metaDescription:
-        "Calculate the number of bricks, cement bags and sand for 9 inch (230 mm) or 4.5 inch (115 mm) walls. Deduct doors and windows. Modular, traditional and fly ash bricks.",
+        "Free tool to calculate the number of bricks, cement bags and sand for 9 inch (230 mm) or 4.5 inch (115 mm) walls. Deduct doors and windows. Modular, traditional and fly ash bricks.",
       intro:
         "Enter wall length, height and thickness, deduct doors and windows, and pick the brick size and mortar mix. You get bricks (with breakage), mortar, cement bags and sand.",
       faqs: [
@@ -228,7 +228,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "Plaster Calculator: Cement & Sand per Sq Ft | Guniyo",
       metaDescription:
-        "Calculate cement bags and sand for internal and external plaster in 1:4, 1:5 or 1:6. Enter area in sqft or m², choose 12, 15 or 20 mm thickness.",
+        "Free tool to calculate cement bags and sand for internal and external plaster in 1:4, 1:5 or 1:6. Enter area in sqft or m², choose 12, 15 or 20 mm thickness.",
       intro:
         "Enter the plaster area and choose thickness and mix. The calculator adds 20% for filling joints and uneven surfaces, applies the 1.27 dry factor and shows cement and sand.",
       faqs: [
@@ -287,7 +287,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "Steel Calculator: Rebar Weight for Slab, Beam, Column | Guniyo",
       metaDescription:
-        "Calculate steel bar weight with D²/162, steel for footing, column, beam and slab by thumb rule, and total steel for a house per sqft. 8 mm to 32 mm bars.",
+        "Free tool to calculate steel bar weight with D²/162, steel for footing, column, beam and slab by thumb rule, and total steel for a house per sqft. 8 mm to 32 mm bars.",
       intro:
         "Three ways to get steel: exact bar weight from diameter and length, steel for a member from its concrete volume, or total steel for a house from its built-up area.",
       faqs: [
@@ -346,7 +346,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "Tile Calculator: How Many Tiles & Boxes | Guniyo",
       metaDescription:
-        "Calculate tiles and boxes for any floor area with wastage. Sizes 30x30 to 80x80 and 60x120 cm. Enter room size in feet or metre.",
+        "Free tool to calculate tiles and boxes for any floor area with wastage. Sizes 30x30 to 80x80 and 60x120 cm. Enter room size in feet or metre.",
       intro:
         "Enter the room size or floor area and pick the tile size. You get the number of tiles with cutting wastage, boxes to buy and the cost.",
       faqs: [
@@ -405,7 +405,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "Paint Calculator: Paint, Primer & Putty Needed | Guniyo",
       metaDescription:
-        "Calculate litres of paint, primer and kg of wall putty from room size or wall area. Deduct doors and windows, choose coats and coverage.",
+        "Free tool to calculate litres of paint, primer and kg of wall putty from room size or wall area. Deduct doors and windows, choose coats and coverage.",
       intro:
         "Enter the room size (or wall area), deduct doors and windows and choose the number of coats. You get paint and primer in litres and wall putty in kg.",
       faqs: [
@@ -464,7 +464,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "Excavation Calculator: Foundation Pit Volume | Guniyo",
       metaDescription:
-        "Calculate excavation volume for footing pits and trenches with working space. Get m³, cft, brass, loose soil for disposal and cost.",
+        "Free tool to calculate excavation volume for footing pits and trenches with working space. Get m³, cft, brass, loose soil for disposal and cost.",
       intro:
         "Enter pit or trench size, depth and number, and the working space around it. You get the excavation volume in m³, cft and brass, the loose soil to dispose and the cost.",
       faqs: [
@@ -523,7 +523,7 @@ export const CALCULATORS: CalcInfo[] = [
       metaTitle:
         "Construction Unit Converter: m³, cft, Brass, sqft | Guniyo",
       metaDescription:
-        "Convert construction units instantly: cubic metre to cft and brass, sqft to m², cement bags to kg and m³, kg to tonnes, feet-inch to metre.",
+        "Free tool to convert construction units instantly: cubic metre to cft and brass, sqft to m², cement bags to kg and m³, kg to tonnes, feet-inch to metre.",
       intro:
         "Convert the units used on Indian sites: volume (m³, cft, brass), area (m², sqft), cement (bags, kg, m³), steel (kg, tonnes) and length (feet-inch, metre).",
       faqs: [

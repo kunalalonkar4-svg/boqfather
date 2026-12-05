@@ -23,6 +23,7 @@ import {
   SQFT_SIZES,
   sqftSlug,
 } from "@/content/plots";
+import { getCity, cityRates } from "@/content/cities";
 import { name, t } from "@/i18n/ui";
 import { FACING_NAME, NAKSHE } from "@/content/naksha";
 import { baseLang, Lang, OWNER, langPath, SITE_NAME, SITE_URL, type XLang } from "@/lib/site";
@@ -30,6 +31,7 @@ import HouseCalc from "@/components/calcs/HouseCalc";
 import { CHECKLIST, CHECKLIST_COUNT, ytUrl } from "@/content/checklist";
 import { Checklist } from "./ChecklistClient";
 import { SiteFooter, SiteHeader } from "./Chrome";
+import { Byline } from "./Byline";
 import { JourneyRoadmap } from "./JourneyPages";
 import { PlotPlanPreview } from "./PlotPlanPreview";
 
@@ -49,6 +51,7 @@ export function Shell({
   intro,
   faqs,
   faqsHidden,
+  byline,
   children,
 }: {
   lang: XLang;
@@ -59,6 +62,8 @@ export function Shell({
   faqs?: { q: string; a: string }[];
   /** Only in the structured data (the page shows the answer itself). */
   faqsHidden?: boolean;
+  /** Show "Estimates by <engineer>" under the intro (cost, plan and guide pages). */
+  byline?: boolean;
   children: ReactNode;
 }) {
   const all: Crumb[] = [{ name: SITE_NAME, path: "/" }, ...crumbs];
@@ -128,6 +133,7 @@ export function Shell({
               <div className="text-[16px] leading-relaxed text-[#c7d3e3] sm:text-[18px] [&_a]:text-white [&_a]:underline [&_strong]:text-white">
                 {intro}
               </div>
+              {byline && <Byline lang={lang} className="text-mist [&_a]:text-white" />}
             </div>
           </div>
         </div>
@@ -467,6 +473,7 @@ export function PlotPage({ lang, slug }: { lang: Lang; slug: string }) {
 
   return (
     <Shell
+      byline
       lang={lang}
       path={path}
       crumbs={[
@@ -749,6 +756,17 @@ const sqftCost = (n: number) =>
     }).values,
   }));
 
+/** Big cities shown in the "cost by city" table of every size page. */
+const SIZE_PAGE_CITIES = ["delhi", "mumbai", "bangalore", "chennai", "kolkata", "ahmedabad", "jaipur", "lucknow", "indore", "nagpur", "bhopal", "raipur"];
+const sqftCityRows = (n: number) =>
+  SIZE_PAGE_CITIES.map((slug) => getCity(slug))
+    .filter((c): c is NonNullable<typeof c> => !!c)
+    .map((c) => {
+      const rate = cityRates(c).standard;
+      const total = calcHouse({ areaPerFloorSqft: n, floors: 1, quality: "standard", location: "tier2", baseRate: rate }).values.total;
+      return { c, rate, total };
+    });
+
 export const sqftTitle = (n: number, lang: Lang) =>
   L(
     lang,
@@ -873,6 +891,7 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
   ];
   return (
     <Shell
+      byline
       lang={lang}
       path={path}
       crumbs={[
@@ -967,6 +986,53 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
             inr(ph.amount),
           ])}
         />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <H2>{L(lang, `Cost of a ${n} sq ft house in big cities`, `बड़े शहरों में ${n} sq ft घर का खर्च`)}</H2>
+        <p className="max-w-3xl text-[15px] leading-relaxed text-body">
+          {L(
+            lang,
+            `Labour and material rates differ by city. The standard-finish cost of ${n} sq ft in some large cities is below. Open a city for its own rate table and item-wise BOQ.`,
+            `शहर के हिसाब से मज़दूरी और सामग्री के रेट बदलते हैं। कुछ बड़े शहरों में ${n} sq ft का स्टैंडर्ड फ़िनिश खर्च नीचे है। शहर खोलकर उसकी रेट टेबल और आइटम-वार BOQ देखें।`,
+          )}
+        </p>
+        <Table
+          head={[L(lang, "City", "शहर"), L(lang, "Rate per sq ft", "रेट per sq ft"), L(lang, `${n} sq ft total`, `${n} sq ft कुल`)]}
+          rows={sqftCityRows(n).map(({ c, rate, total }) => [
+            <Link key={c.slug} href={langPath(lang, `house-construction-cost-in/${c.slug}`)} className="font-semibold text-ink underline underline-offset-2">
+              {c[baseLang(lang)]}
+            </Link>,
+            inr(rate),
+            <strong key="t">{lakh(total, lang)}</strong>,
+          ])}
+        />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <H2>{L(lang, "What this cost includes and leaves out", "इस खर्च में क्या शामिल है और क्या नहीं")}</H2>
+        <div className="grid max-w-4xl gap-4 sm:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <h3 className="mb-2 text-[16px] font-bold text-ink">{L(lang, "Included", "शामिल")}</h3>
+            <p className="text-[15px] leading-relaxed text-body">
+              {L(
+                lang,
+                "Structure, masonry, plaster, flooring, doors and windows, electrical, plumbing, painting and waterproofing.",
+                "स्ट्रक्चर, चिनाई, प्लास्टर, फ़्लोरिंग, दरवाज़े-खिड़की, इलेक्ट्रिकल, प्लंबिंग, पेंटिंग और वॉटरप्रूफ़िंग।",
+              )}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <h3 className="mb-2 text-[16px] font-bold text-ink">{L(lang, "Not included", "शामिल नहीं")}</h3>
+            <p className="text-[15px] leading-relaxed text-body">
+              {L(
+                lang,
+                "Land, approvals, interiors, furniture, compound wall, borewell and water tank. Add these separately.",
+                "ज़मीन, अप्रूवल, इंटीरियर, फ़र्नीचर, बाउंड्री वॉल, बोरवेल और पानी की टंकी। इन्हें अलग से जोड़ें।",
+              )}
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="flex flex-col gap-4">
@@ -1278,6 +1344,7 @@ export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
     const n = TOPICS.indexOf(tp) + 1;
     return (
       <Shell
+      byline
         lang={lang}
         path={path}
         crumbs={crumbs(tp.section.title[lang].replace(/^\d+\.\s*/, ""))}
@@ -1368,6 +1435,7 @@ export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
   const q = getQuestion(slug)!;
   return (
     <Shell
+      byline
       lang={lang}
       path={path}
       crumbs={crumbs(q.title[lang])}

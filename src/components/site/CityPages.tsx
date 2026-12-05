@@ -84,6 +84,7 @@ export function CityPage({ lang, slug }: { lang: Lang; slug: string }) {
   ];
   return (
     <Shell
+      byline
       lang={lang}
       path={`${CITY_BASE}/${slug}`}
       crumbs={[

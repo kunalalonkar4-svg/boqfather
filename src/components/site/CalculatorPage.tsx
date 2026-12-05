@@ -4,6 +4,7 @@ import { CalcSlug, getCalc } from "@/content/calculators";
 import { t } from "@/i18n/ui";
 import { Lang, langPath, SITE_NAME, SITE_URL } from "@/lib/site";
 import { SiteFooter, SiteHeader } from "./Chrome";
+import { Byline } from "./Byline";
 import BrickCalc from "@/components/calcs/BrickCalc";
 import ConcreteCalc from "@/components/calcs/ConcreteCalc";
 import ConverterCalc from "@/components/calcs/ConverterCalc";
@@ -110,6 +111,7 @@ export function CalculatorPage({ lang, slug }: { lang: Lang; slug: CalcSlug }) {
             {c.h1}
           </h1>
           <p className="text-[17px] leading-relaxed text-body">{c.intro}</p>
+          <Byline lang={lang} className="text-muted [&_a]:text-ink" />
         </div>
 
         <Calc lang={lang} />
