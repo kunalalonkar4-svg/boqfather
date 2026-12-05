@@ -23,6 +23,7 @@ import {
   type T,
 } from "@/content/journey";
 import { ytUrl } from "@/content/checklist";
+import { getStruct, STAGE_STRUCT, STRUCT, STRUCT_NOTE } from "@/content/structureGuide";
 import { NAKSHE, nakshaPlan } from "@/content/naksha";
 import { Lang, langPath } from "@/lib/site";
 
@@ -30,11 +31,15 @@ const pick = (v: T, lang: Lang): string => (v as unknown as Record<string, strin
 const L = (lang: Lang, en: string, hi: string) => (lang === "hi" ? hi : en);
 
 export const journeyTitle = (slug: string, lang: Lang) => {
+  const st = getStruct(slug);
+  if (st) return pick(st.metaTitle, lang);
   const s = getStage(slug);
   if (s) return pick(s.metaTitle, lang);
   return pick(slug === AGREEMENT_SLUG ? AGREEMENT_PAGE.metaTitle : SAMPLE_PAGE.metaTitle, lang);
 };
 export const journeyDescription = (slug: string, lang: Lang) => {
+  const st = getStruct(slug);
+  if (st) return pick(st.description, lang);
   const s = getStage(slug);
   if (s) return pick(s.description, lang);
   return pick(slug === AGREEMENT_SLUG ? AGREEMENT_PAGE.description : SAMPLE_PAGE.description, lang);
@@ -261,6 +266,12 @@ function StagePage({ lang, slug }: { lang: Lang; slug: string }) {
         </ul>
         <Cta href={langPath(lang, "house-boq-estimate")}>{L(lang, "Make my item-wise BOQ", "मेरा आइटम-वार BOQ बनाएं")}</Cta>
       </section>
+      {STAGE_STRUCT[s.slug] && (
+        <section className="flex flex-col gap-4">
+          <H2>{L(lang, "Structure rules for this stage", "इस चरण के स्ट्रक्चर नियम")}</H2>
+          <StructLinks lang={lang} slugs={STAGE_STRUCT[s.slug]} />
+        </section>
+      )}
       <section className="flex flex-col gap-4">
         <H2>{L(lang, "All 14 stages", "सभी 14 चरण")}</H2>
         <Roadmap lang={lang} current={s.n} />
@@ -407,7 +418,113 @@ function SamplePage({ lang }: { lang: Lang }) {
   );
 }
 
+function StructLinks({ lang, slugs, current }: { lang: Lang; slugs?: string[]; current?: string }) {
+  const items = STRUCT.filter((x) => (!slugs || slugs.includes(x.slug)) && x.slug !== current);
+  if (!items.length) return null;
+  return (
+    <ul className="grid max-w-3xl gap-2 sm:grid-cols-2">
+      {items.map((x) => (
+        <li key={x.slug}>
+          <Link href={gp(lang, x.slug)} className="flex h-full items-center rounded-lg border border-line bg-white px-4 py-3 text-[15px] font-semibold hover:border-amber">
+            {pick(x.short, lang)}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function StructRoadmap({ lang }: { lang: Lang }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <H2>{L(lang, "Structure rules: steel, concrete, masonry", "स्ट्रक्चर के नियम: सरिया, कंक्रीट, चिनाई")}</H2>
+      <p className="max-w-3xl text-[16px] leading-relaxed text-body">
+        {L(lang, "Eight short pages on what decides whether the frame is strong: material tests, steel, cover blocks, slab steel, shuttering, concrete, curing and masonry.", "आठ छोटे पेज उन बातों पर जो तय करती हैं कि ढाँचा मज़बूत है या नहीं: सामान की जाँच, सरिया, कवर ब्लॉक, स्लैब का सरिया, शटरिंग, कंक्रीट, क्योरिंग और चिनाई।")}
+      </p>
+      <StructLinks lang={lang} />
+    </section>
+  );
+}
+
+function StructPage({ lang, slug }: { lang: Lang; slug: string }) {
+  const s = getStruct(slug)!;
+  const faqs = s.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) }));
+  return (
+    <Shell
+      lang={lang}
+      path={`${GUIDE_BASE}/${slug}`}
+      crumbs={[
+        { name: L(lang, "House building guide", "घर बनाने की गाइड"), path: GUIDE_BASE },
+        { name: pick(s.short, lang) },
+      ]}
+      h1={pick(s.title, lang)}
+      intro={
+        <>
+          <p>{pick(s.lead, lang)}</p>
+          <p className="mt-3 text-[15px] opacity-75">{pick(STRUCT_NOTE, lang)}</p>
+        </>
+      }
+      faqs={faqs}
+    >
+      <StageLayout lang={lang} slug={slug}>
+        <section className="flex flex-col gap-4">
+          <H2>{L(lang, "What you need to know", "आपको क्या जानना चाहिए")}</H2>
+          <div className="flex max-w-3xl flex-col gap-3 text-[16px] leading-relaxed text-body">
+            {s.know.map((k) => (
+              <p key={k.en}>{pick(k, lang)}</p>
+            ))}
+          </div>
+        </section>
+        <section className="flex max-w-3xl flex-col gap-4">
+          <H2>{L(lang, "Typical values", "आम तौर पर के आंकड़े")}</H2>
+          <div className="overflow-x-auto rounded-[12px] border border-line">
+            <table className="w-full min-w-[420px] text-left text-[15px]">
+              <caption className="sr-only">{pick(s.short, lang)}</caption>
+              <thead className="bg-[#f4f7fb] text-[13px]">
+                <tr>
+                  <th scope="col" className="px-4 py-2.5">{L(lang, "What", "क्या")}</th>
+                  <th scope="col" className="px-4 py-2.5">{L(lang, "Usual value", "आम मान")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {s.values.map((v) => (
+                  <tr key={v.label.en} className="border-t border-line align-top">
+                    <th scope="row" className="px-4 py-2.5 font-semibold">{pick(v.label, lang)}</th>
+                    <td className="px-4 py-2.5">{pick(v.value, lang)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[14px] leading-relaxed text-[#5a5a5a]">{pick(STRUCT_NOTE, lang)}</p>
+        </section>
+        <section className="flex flex-col gap-4">
+          <H2>{L(lang, "Check this at the site", "साइट पर यह जांचें")}</H2>
+          <Bullets items={s.check} lang={lang} />
+        </section>
+        <section className="flex flex-col gap-4">
+          <H2>{L(lang, "Common mistakes", "आम ग़लतियां")}</H2>
+          <Bullets items={s.mistakes} lang={lang} mark="warn" />
+        </section>
+        <Video stage={s} lang={lang} />
+        <section className="flex flex-col gap-4">
+          <H2>{L(lang, "More structure rules", "स्ट्रक्चर के और नियम")}</H2>
+          <StructLinks lang={lang} current={slug} />
+          <p className="max-w-3xl text-[15px] leading-relaxed text-body">
+            {L(lang, "These rules are used in stages 7 and 8 of the ", "ये नियम ")}
+            <Link href={gp(lang, "rcc-column-beam-slab-construction-steps")} className="font-semibold underline decoration-amber decoration-2 underline-offset-4">
+              {L(lang, "RCC column, beam and slab stage", "RCC कॉलम, बीम और स्लैब चरण")}
+            </Link>
+            {L(lang, ".", " (चरण 7 और 8) में काम आते हैं।")}
+          </p>
+        </section>
+      </StageLayout>
+    </Shell>
+  );
+}
+
 export function JourneyPage({ lang, slug }: { lang: Lang; slug: string }) {
+  if (getStruct(slug)) return <StructPage lang={lang} slug={slug} />;
   if (slug === AGREEMENT_SLUG) return <AgreementPage lang={lang} />;
   if (slug === SAMPLE_SLUG) return <SamplePage lang={lang} />;
   return <StagePage lang={lang} slug={slug} />;
@@ -426,6 +543,7 @@ export function JourneyRoadmap({ lang }: { lang: Lang }) {
         )}
       </p>
       <Roadmap lang={lang} current={0} />
+      <StructRoadmap lang={lang} />
     </section>
   );
 }

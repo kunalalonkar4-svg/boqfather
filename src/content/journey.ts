@@ -5,6 +5,8 @@
  * Numbers marked "typical" are common site practice; the structural drawing and the local bye-laws always decide.
  */
 
+import { STRUCT_SLUGS } from "./structureGuide";
+
 export type T = { en: string; hi: string; bn?: string; mr?: string; te?: string; ta?: string; gu?: string };
 export interface Faq {
   q: T;
@@ -1127,5 +1129,5 @@ export const SAMPLE_PAGE = {
 };
 
 /** Slugs that are not stages but still live under the guide. */
-export const JOURNEY_SLUGS = [...STAGES.map((s) => s.slug), AGREEMENT_SLUG, SAMPLE_SLUG];
+export const JOURNEY_SLUGS = [...STAGES.map((s) => s.slug), AGREEMENT_SLUG, SAMPLE_SLUG, ...STRUCT_SLUGS];
 export const isJourneySlug = (s: string) => JOURNEY_SLUGS.includes(s);

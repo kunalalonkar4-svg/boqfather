@@ -36,6 +36,7 @@ import { GuideLinks } from "./GuideLinks";
 import { StageLayout } from "./StageAside";
 import { Byline } from "./Byline";
 import { EARLIER, STAGES } from "@/content/journey";
+import { STRUCT } from "@/content/structureGuide";
 import { JourneyRoadmap } from "./JourneyPages";
 import { PlotPlanPreview } from "./PlotPlanPreview";
 
@@ -204,6 +205,7 @@ function GuideRoadmap({ lang, path }: { lang: XLang; path: string }) {
     ...STAGES.map((e) => ({ n: e.n, slug: e.slug, title: e.short[l] })),
   ].sort((a, b) => a.n - b.n);
   const extra = [
+    ...STRUCT.map((x) => ({ slug: x.slug, title: x.short[l] })),
     { slug: "checklist", title: L(l, "82-point site checklist with videos", "82 पॉइंट की साइट चेकलिस्ट, वीडियो के साथ") },
     { slug: "contractor-agreement-format", title: L(l, "Contractor agreement format", "ठेकेदार एग्रीमेंट फ़ॉर्मेट") },
     { slug: "contractor-agreement-sample", title: L(l, "Sample agreement", "सैंपल एग्रीमेंट") },

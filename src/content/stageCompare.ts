@@ -10,7 +10,10 @@ export interface StageCompare {
   pairs: Pair[];
 }
 
+import { STRUCT } from "./structureGuide";
+
 export const STAGE_COMPARE: Record<string, StageCompare> = {
+  ...Object.fromEntries(STRUCT.map((x) => [x.slug, { pairs: x.pairs }])),
   "construction-budget": {
     pairs: [
       { right: { en: "Budget for land papers, approvals, furnishing and a spare amount", hi: "बजट में प्लॉट के कागज़, अप्रूवल, फ़र्निशिंग और अलग से रिज़र्व रकम रखें" }, wrong: { en: "Budget only for rate × area", hi: "सिर्फ़ रेट × एरिया का बजट बनाना" } },

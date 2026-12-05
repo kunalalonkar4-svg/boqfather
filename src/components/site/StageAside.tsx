@@ -1,4 +1,7 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { ReactNode } from "react";
+import { getStruct } from "@/content/structureGuide";
 import { STAGE_COMPARE, type SketchKind } from "@/content/stageCompare";
 import { STAGE_IMG } from "@/content/stageImages";
 import { Lang, type XLang } from "@/lib/site";
@@ -147,16 +150,19 @@ export function RightWrong({ lang, slug }: { lang: XLang; slug: string }) {
   const d = STAGE_COMPARE[slug];
   if (!d) return null;
   const l: Lang = lang === "hi" ? "hi" : "en";
-  const cap = RW_CAPTION[slug];
+  const st = getStruct(slug);
+  const stImg = st && existsSync(path.join(process.cwd(), "public", "home", "structure", `${slug}.webp`));
+  const cap: Cap | undefined = st ? (stImg ? st.rw : undefined) : RW_CAPTION[slug];
+  const imgSrc = st ? `/home/structure/${slug}.webp` : `/home/rw/${slug}.webp`;
   const sk = !cap && d.sketch ? sketchPair(d.sketch) : null;
   return (
     <section aria-label={L(l, "Right and wrong at a glance", "सही और ग़लत, एक नज़र में")} className="rounded-xl border border-line bg-white p-4">
       <h2 className="font-display text-[19px] font-extrabold leading-snug tracking-tight">{L(l, "Right and wrong at a glance", "सही और ग़लत, एक नज़र में")}</h2>
       {cap && (
         <figure className="mt-3">
-          <a href={`/home/rw/${slug}.webp`} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg border border-line">
+          <a href={imgSrc} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg border border-line">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/home/rw/${slug}.webp`} alt={cap.alt[l]} width={1200} height={751} loading="lazy" className="h-auto w-full" />
+            <img src={imgSrc} alt={cap.alt[l]} width={1200} height={751} loading="lazy" className="h-auto w-full" />
           </a>
           <figcaption className="mt-1.5 text-[12.5px] leading-snug text-muted">
             <span className="font-bold text-[#c2342b]">{L(l, "Left (red ✗): ", "बायीं ओर (लाल ✗): ")}</span>{cap.wrong[l]}
