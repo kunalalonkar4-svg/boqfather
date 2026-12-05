@@ -275,8 +275,8 @@ export const TOPICS: TopicPage[] = [
     slug: "site-engineer-thumb-rules",
     section: sec("engineer"),
     title: {
-      en: "Thumb Rules for Site Engineers: Cement, Steel, Concrete, Bricks",
-      hi: "साइट इंजीनियर के लिए थंब रूल: सीमेंट, सरिया, कंक्रीट, ईंट",
+      en: "Site Engineer Thumb Rules: Cement, Steel, Concrete, Bricks",
+      hi: "साइट इंजीनियर थंब रूल: सीमेंट, सरिया, कंक्रीट, ईंट",
     },
     description: {
       en: "Quick numbers a new site engineer should know: material per sq ft, concrete mixes, steel weight per metre, cover, bricks per m³, plaster thickness and unit conversions.",
@@ -384,8 +384,8 @@ export const QUESTIONS: QuestionPage[] = [
       hi: "घर बनाने का लेबर रेट per sq ft",
     },
     description: {
-      en: "What a labour-only contract costs per sq ft, what it covers, and how to compare contractor quotes.",
-      hi: "सिर्फ़ लेबर ठेका per sq ft कितने का होता है, उसमें क्या आता है, और ठेकेदारों के कोटेशन कैसे मिलाएं।",
+      en: "Labour-only contract rate per sq ft for a house in India: what it covers, what is extra (shuttering, scaffolding, mixer) and how to compare contractor quotes.",
+      hi: "घर निर्माण में लेबर ठेके का रेट प्रति sq ft: इसमें क्या शामिल है, क्या अलग से लगता है (शटरिंग, स्कैफोल्डिंग, मिक्सर) और ठेकेदारों के कोटेशन कैसे मिलाएं।",
     },
     body: [
       {
@@ -413,8 +413,8 @@ export const QUESTIONS: QuestionPage[] = [
       hi: "भारत में घर बनने में कितना समय लगता है?",
     },
     description: {
-      en: "Typical time for a G, G+1 and G+2 house, stage by stage, and what causes delays.",
-      hi: "G, G+1 और G+2 घर में आमतौर पर कितना समय, स्टेज-वार, और देरी किससे होती है।",
+      en: "A G+1 house takes about 7 to 9 months to build in India. Stage-wise timeline from layout and footings to painting, and the delays that add months.",
+      hi: "G+1 घर बनने में लगभग 7 से 9 महीने लगते हैं। लेआउट और नींव से पेंटिंग तक स्टेज-वार समय, और वे देरी जो महीनों बढ़ा देती हैं।",
     },
     body: [
       {
@@ -471,8 +471,8 @@ export const QUESTIONS: QuestionPage[] = [
       hi: "लाल ईंट या AAC ब्लॉक: घर के लिए कौन सा बेहतर?",
     },
     description: {
-      en: "Cost, weight, speed, heat and strength of red bricks and AAC blocks compared for an Indian house.",
-      hi: "भारतीय घर के लिए लाल ईंट और AAC ब्लॉक की तुलना — खर्च, वज़न, रफ़्तार, गर्मी और मज़बूती।",
+      en: "Red bricks vs AAC blocks for an Indian house: weight, load on the frame, speed, wall fixings and cost compared, and how to decide for your own plan.",
+      hi: "लाल ईंट बनाम AAC ब्लॉक: वज़न, फ्रेम पर लोड, काम की रफ़्तार, दीवार में फिटिंग और खर्च की तुलना, और अपने नक्शे के लिए फ़ैसला कैसे करें।",
     },
     body: [
       {
@@ -498,3 +498,326 @@ export const getTopic = (slug: string) => TOPICS.find((t) => t.slug === slug);
 export const getQuestion = (slug: string) =>
   QUESTIONS.find((q) => q.slug === slug);
 export const GUIDE_BASE = "house-construction-guide";
+
+/**
+ * Extra content for the question pages: more sections and FAQs below the short answer.
+ * Numbers come from the site's own estimate engine (same as the calculators) or from IS 456;
+ * the tables themselves are built from the engine in SeoPages.
+ */
+export interface QuestionExtra {
+  sections: { h: T; body: T[] }[];
+  faqs: { q: T; a: T }[];
+}
+
+export const QUESTION_EXTRA: Record<string, QuestionExtra> = {
+  "construction-cost-per-sq-ft": {
+    sections: [
+      {
+        h: {
+          en: "Where the money goes",
+          hi: "पैसा कहां जाता है",
+        },
+        body: [
+          {
+            en: "On this site's estimates about 60% of the cost is material, 30% labour, 5% equipment and 5% contingency. By stage, the RCC frame is the biggest share at about 25%, then foundation and plinth about 12% and brickwork about 10%. Flooring and doors and windows are about 8% each, plumbing 7%, electrical and plaster 6% each, painting 5%, and waterproofing and staircase together about 5%. A further 5% is kept as contingency.",
+            hi: "इस साइट के अनुमान में लगभग 60% खर्च मटीरियल का, 30% लेबर का, 5% मशीन-औज़ार का और 5% कंटिंजेंसी का है। स्टेज के हिसाब से सबसे बड़ा हिस्सा RCC फ्रेम का है, लगभग 25%, फिर नींव और प्लिंथ लगभग 12% और ईंट की चिनाई लगभग 10%। फ़र्श और दरवाज़े-खिड़की लगभग 8%-8%, प्लंबिंग 7%, बिजली और प्लास्टर 6%-6%, पेंटिंग 5%, और वॉटरप्रूफिंग व सीढ़ी मिलाकर लगभग 5%। बाकी 5% कंटिंजेंसी के लिए रखे जाते हैं।",
+          },
+        ],
+      },
+      {
+        h: {
+          en: "Why your quote may differ from the table",
+          hi: "आपका कोटेशन टेबल से अलग क्यों हो सकता है",
+        },
+        body: [
+          {
+            en: "The table is a planning rate for a regular G or G+1 house. A tight plot with many corners, deep footings in weak soil, a basement or stilt parking, a lift, a glass front or imported tiles all push the rate up. Keep 8–10% on top of the estimate for price rises and changes made after work starts.",
+            hi: "टेबल का रेट सामान्य G या G+1 घर के प्लानिंग रेट है। कई कोनों वाला छोटा प्लॉट, कमज़ोर मिट्टी में गहरी नींव, बेसमेंट या स्टिल्ट पार्किंग, लिफ़्ट, शीशे का फ्रंट या इम्पोर्टेड टाइलें रेट बढ़ा देते हैं। रेट बढ़ने और काम शुरू होने के बाद बदलावों के लिए अनुमान के ऊपर 8–10% रखें।",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "What is the construction cost per sq ft in 2026? (ghar banane ka rate per sq ft)",
+          hi: "2026 में घर बनाने का रेट प्रति sq ft कितना है?",
+        },
+        a: {
+          en: "About ₹1,450 basic, ₹1,700 standard and ₹2,400 premium per sq ft of built-up area in a tier-2 city, material and labour together. Metros are about 15% higher and small towns about 8% lower.",
+          hi: "टियर-2 शहर में बिल्ट-अप एरिया पर बेसिक लगभग ₹1,450, स्टैंडर्ड ₹1,700 और प्रीमियम ₹2,400 प्रति sq ft, मटीरियल और लेबर मिलाकर। मेट्रो में लगभग 15% ज़्यादा और छोटे शहरों में लगभग 8% कम।",
+        },
+      },
+      {
+        q: {
+          en: "Is the rate on plot area or built-up area?",
+          hi: "रेट प्लॉट एरिया पर है या बिल्ट-अप एरिया पर?",
+        },
+        a: {
+          en: "On built-up area: the covered floor area of all floors, measured to the outside of the walls. A G+1 house with 1,000 sq ft per floor is 2,000 sq ft built-up.",
+          hi: "बिल्ट-अप एरिया पर: सभी मंज़िलों का ढका हुआ फ़र्श एरिया, दीवारों के बाहर से नापा हुआ। हर मंज़िल 1,000 sq ft वाला G+1 घर 2,000 sq ft बिल्ट-अप है।",
+        },
+      },
+      {
+        q: {
+          en: "Does the rate include land, interiors and compound wall?",
+          hi: "क्या रेट में ज़मीन, इंटीरियर और बाउंड्री वॉल शामिल हैं?",
+        },
+        a: {
+          en: "No. Land, approvals, architect fees, interiors, furniture, compound wall, borewell and water tank are extra. List them separately so they do not surprise you at the end.",
+          hi: "नहीं। ज़मीन, मंज़ूरी, आर्किटेक्ट फ़ीस, इंटीरियर, फ़र्नीचर, बाउंड्री वॉल, बोरवेल और पानी की टंकी अलग से लगते हैं। इन्हें अलग लिख लें ताकि अंत में झटका न लगे।",
+        },
+      },
+    ],
+  },
+  "cement-steel-for-1000-sq-ft": {
+    sections: [
+      {
+        h: {
+          en: "Use the same rule for any size",
+          hi: "किसी भी साइज़ के लिए यही नियम",
+        },
+        body: [
+          {
+            en: "Multiply the built-up area of all floors by the per-sq-ft figure. A 1,000 sq ft plot with a G+1 house is 2,000 sq ft built-up, so double the 1,000 sq ft figures. The table above shows the common sizes.",
+            hi: "सभी मंज़िलों के बिल्ट-अप एरिया को प्रति sq ft वाली संख्या से गुणा करें। 1,000 sq ft प्लॉट पर G+1 घर 2,000 sq ft बिल्ट-अप होता है, यानी 1,000 sq ft वाली मात्रा की दुगनी। ऊपर की टेबल में आम साइज़ दिए हैं।",
+          },
+        ],
+      },
+      {
+        h: {
+          en: "Where the steel and cement go",
+          hi: "सरिया और सीमेंट कहां लगते हैं",
+        },
+        body: [
+          {
+            en: "Most of the steel goes into the footings, columns, beams and slabs. Cement goes into the same concrete and also into brickwork mortar, plaster and flooring. Because a thumb rule averages all houses, a BOQ made from your own plan, which measures every footing, column, beam, slab and wall, is closer. Steel bars are sold in 12 m lengths, so wastage also depends on how well the bar bending schedule fits those lengths.",
+            hi: "ज़्यादातर सरिया नींव, कॉलम, बीम और स्लैब में जाता है। सीमेंट उसी कंक्रीट में और साथ ही ईंट की चिनाई, प्लास्टर और फ़र्श में लगता है। थंब रूल सभी घरों का औसत है, इसलिए आपके अपने नक्शे से बना BOQ, जो हर फ़ूटिंग, कॉलम, बीम, स्लैब और दीवार नापता है, ज़्यादा सटीक होता है। सरिया 12 मीटर की लंबाई में बिकता है, इसलिए वेस्टेज इस पर भी निर्भर करता है कि बार बेंडिंग शेड्यूल इन लंबाइयों में कितना फिट बैठता है।",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "1000 sq ft me kitna sariya lagega?",
+          hi: "1000 sq ft में कितना सरिया लगेगा?",
+        },
+        a: {
+          en: "About 4,000 kg (4 tonnes) of steel by the 4 kg per sq ft thumb rule for an RCC framed house of 1,000 sq ft built-up. A plan-based BOQ usually comes within 10–15% of that.",
+          hi: "1,000 sq ft बिल्ट-अप के RCC फ्रेम घर के लिए 4 किलो प्रति sq ft के थंब रूल से लगभग 4,000 किलो (4 टन) सरिया। नक्शे पर आधारित BOQ आमतौर पर इससे 10–15% के अंदर आता है।",
+        },
+      },
+      {
+        q: {
+          en: "1000 sq ft me kitna cement lagega?",
+          hi: "1000 sq ft में कितना सीमेंट लगेगा?",
+        },
+        a: {
+          en: "About 400 bags for the whole house (0.4 bag per sq ft), including concrete, brickwork mortar, plaster and flooring.",
+          hi: "पूरे घर के लिए लगभग 400 बोरी (0.4 बोरी प्रति sq ft), जिसमें कंक्रीट, चिनाई का मसाला, प्लास्टर और फ़र्श सब शामिल हैं।",
+        },
+      },
+      {
+        q: {
+          en: "Is the thumb rule the same for a G+1 house?",
+          hi: "क्या G+1 घर के लिए भी यही थंब रूल है?",
+        },
+        a: {
+          en: "As a first estimate yes, because it is per sq ft of built-up area and you count all floors. A G+1 house with 1,000 sq ft per floor is 2,000 sq ft built-up, so about 800 bags of cement and 8 tonnes of steel. Get the exact figure from a plan-based BOQ before ordering.",
+          hi: "पहले अनुमान के लिए हां, क्योंकि ये बिल्ट-अप एरिया प्रति sq ft पर है और सभी मंज़िलें गिनी जाती हैं। हर मंज़िल 1,000 sq ft वाला G+1 घर 2,000 sq ft बिल्ट-अप है, यानी लगभग 800 बोरी सीमेंट और 8 टन सरिया। ऑर्डर देने से पहले नक्शे वाले BOQ से सही मात्रा निकालें।",
+        },
+      },
+    ],
+  },
+  "labour-rate-per-sq-ft": {
+    sections: [
+      {
+        h: {
+          en: "What to ask before you compare two labour quotes",
+          hi: "दो लेबर कोटेशन मिलाने से पहले क्या पूछें",
+        },
+        body: [
+          {
+            en: "Ask which trades are inside the rate, and who supplies shuttering, scaffolding, the mixer and vibrator, and water and power on site. Ask whether the rate is on built-up area of all floors, how the payment is tied to stages, and what the rate for extra work will be. Two quotes are only comparable when these answers match.",
+            hi: "पूछें कि रेट में कौन से काम आते हैं, और शटरिंग, स्कैफोल्डिंग, मिक्सर-वाइब्रेटर, और साइट पर पानी-बिजली कौन देगा। पूछें कि रेट सभी मंज़िलों के बिल्ट-अप एरिया पर है या नहीं, भुगतान किस स्टेज से जुड़ा है, और अतिरिक्त काम का रेट क्या होगा। दो कोटेशन तभी मिलाए जा सकते हैं जब ये जवाब एक जैसे हों।",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "What is the labour rate per sq ft for house construction?",
+          hi: "घर निर्माण में लेबर रेट प्रति sq ft कितना है?",
+        },
+        a: {
+          en: "On this site's estimates a labour-only contract is about ₹350 (basic), ₹420 (standard) and ₹520 (premium) per sq ft of built-up area in a tier-2 city, and market quotes mostly fall between ₹330 and ₹520. Metros are about 15% higher. These are indicative, so check local quotes.",
+          hi: "इस साइट के अनुमान में टियर-2 शहर में सिर्फ़ लेबर ठेका बिल्ट-अप एरिया पर लगभग ₹350 (बेसिक), ₹420 (स्टैंडर्ड) और ₹520 (प्रीमियम) प्रति sq ft है, और बाज़ार के कोटेशन ज़्यादातर ₹330 से ₹520 के बीच आते हैं। मेट्रो में लगभग 15% ज़्यादा। ये अनुमान हैं, इसलिए अपने शहर के कोटेशन मिलाएं।",
+        },
+      },
+      {
+        q: {
+          en: "Which is cheaper, a labour-only contract or a turnkey contract?",
+          hi: "सिर्फ़ लेबर ठेका सस्ता है या टर्नकी ठेका?",
+        },
+        a: {
+          en: "A labour-only rate looks lower, but you buy the material, watch the quality and carry the wastage. A turnkey contract is one all-in rate (about ₹1,450 to ₹2,400 per sq ft by finish in this site's estimates) where the contractor buys the material. Compare both against the benchmark with the quote checker.",
+          hi: "लेबर ठेके का रेट कम दिखता है, लेकिन मटीरियल आप ख़रीदते हैं, क्वालिटी आप देखते हैं और वेस्टेज भी आपका होता है। टर्नकी ठेका एक ही कुल रेट होता है (इस साइट के अनुमान में फ़िनिश के हिसाब से लगभग ₹1,450 से ₹2,400 प्रति sq ft) जिसमें मटीरियल ठेकेदार ख़रीदता है। दोनों को कोटेशन चेकर से बेंचमार्क से मिलाएं।",
+        },
+      },
+    ],
+  },
+  "house-construction-time": {
+    sections: [
+      {
+        h: {
+          en: "Curing adds days that the timeline does not show",
+          hi: "क्योरिंग के दिन टाइमलाइन में नहीं दिखते",
+        },
+        body: [
+          {
+            en: "IS 456 asks for the concrete to be kept wet for at least 7 days with ordinary Portland cement, and at least 10 days with blended cement such as PPC or in hot dry weather. Brickwork on a fresh slab and the next floor's formwork follow the shuttering times, so the slab stages never run back to back with zero gap.",
+            hi: "IS 456 के अनुसार कंक्रीट को साधारण पोर्टलैंड सीमेंट में कम से कम 7 दिन और PPC जैसे ब्लेंडेड सीमेंट में या गर्म सूखे मौसम में कम से कम 10 दिन गीला रखना चाहिए। ताज़ा स्लैब पर चिनाई और अगली मंज़िल की शटरिंग भी शटरिंग हटाने के समय के हिसाब से चलती है, इसलिए स्लैब वाले चरण बिना गैप के एक के बाद एक नहीं चलते।",
+          },
+        ],
+      },
+      {
+        h: {
+          en: "How to avoid losing months",
+          hi: "महीने बर्बाद होने से कैसे बचें",
+        },
+        body: [
+          {
+            en: "Finalise the plan before digging, because changes after the slab is cast cost both time and money. Order cement, steel and bricks a week ahead of the stage that needs them, and keep the next stage payment ready. Electrical and plumbing pipes can be laid while brickwork is on, instead of after it.",
+            hi: "खुदाई से पहले नक्शा पक्का कर लें, क्योंकि स्लैब पड़ने के बाद बदलाव में समय और पैसा दोनों लगते हैं। सीमेंट, सरिया और ईंट उस स्टेज से एक हफ़्ता पहले मंगवा लें, और अगली स्टेज का भुगतान तैयार रखें। बिजली और प्लंबिंग की पाइपें चिनाई के बाद नहीं, चिनाई के साथ-साथ डाली जा सकती हैं।",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "How many months does it take to build a G+1 house?",
+          hi: "G+1 घर बनने में कितने महीने लगते हैं?",
+        },
+        a: {
+          en: "About 29 to 37 weeks, so roughly 7 to 9 months, on the stage times in the table above, before monsoon, money and labour delays. A single-floor house is about 4 weeks shorter on the frame.",
+          hi: "ऊपर की टेबल के स्टेज-वार समय के हिसाब से लगभग 29 से 37 हफ़्ते, यानी करीब 7 से 9 महीने, बरसात, पैसे और लेबर की देरी से पहले। एक मंज़िल का घर फ्रेम में लगभग 4 हफ़्ते कम लेता है।",
+        },
+      },
+      {
+        q: {
+          en: "What delays house construction the most?",
+          hi: "घर बनने में सबसे ज़्यादा देरी किससे होती है?",
+        },
+        a: {
+          en: "Money arriving late, material shortages such as sand in the monsoon, labour leaving for festivals or harvest, and design changes after work has started.",
+          hi: "पैसा देर से आना, बरसात में रेत जैसे मटीरियल की कमी, त्योहार या कटाई के लिए लेबर का चले जाना, और काम शुरू होने के बाद नक्शे में बदलाव।",
+        },
+      },
+      {
+        q: {
+          en: "How long for each extra floor?",
+          hi: "हर अतिरिक्त मंज़िल में कितना समय लगता है?",
+        },
+        a: {
+          en: "Each floor's columns, beams and slab take about 4 weeks plus curing, and brickwork and finishing grow with the floor area, so every extra floor adds more than the frame time alone.",
+          hi: "हर मंज़िल के कॉलम, बीम और स्लैब में लगभग 4 हफ़्ते और क्योरिंग लगती है, और चिनाई व फ़िनिशिंग मंज़िल के एरिया के साथ बढ़ती है, इसलिए हर अतिरिक्त मंज़िल फ्रेम के समय से ज़्यादा जोड़ती है।",
+        },
+      },
+    ],
+  },
+  "slab-shuttering-removal-time": {
+    sections: [
+      {
+        h: {
+          en: "Re-propping and the strength rule",
+          hi: "री-प्रॉपिंग और मज़बूती का नियम",
+        },
+        body: [
+          {
+            en: "The 3-day time for slab bottom sheets is allowed only when the props are fixed back straight after the sheets come off, so the slab is never left unsupported. IS 456 also says formwork should not be released until the concrete has reached at least twice the stress it carries at that moment, so cube tests are the safer check when the weather is cold or the cement is PPC.",
+            hi: "स्लैब की तली की शीट 3 दिन में हटाने की छूट तभी है जब शीट हटते ही प्रॉप वापस लगा दिए जाएं, ताकि स्लैब कभी बिना सहारे न रहे। IS 456 ये भी कहता है कि शटरिंग तब तक न खोलें जब तक कंक्रीट उस समय के तनाव की कम से कम दुगनी मज़बूती न पा ले, इसलिए सर्दी में या PPC सीमेंट में क्यूब टेस्ट ज़्यादा सुरक्षित जांच है।",
+          },
+          {
+            en: "Curing does not stop when the shuttering comes off. Keep the slab wet for at least 7 days with ordinary Portland cement and 10 days with PPC or blended cement.",
+            hi: "शटरिंग हटने पर क्योरिंग बंद नहीं होती। साधारण पोर्टलैंड सीमेंट में स्लैब को कम से कम 7 दिन और PPC या ब्लेंडेड सीमेंट में 10 दिन गीला रखें।",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "After how many days can slab shuttering be removed?",
+          hi: "स्लैब की शटरिंग कितने दिन बाद खोल सकते हैं?",
+        },
+        a: {
+          en: "Under IS 456 for ordinary Portland cement: the bottom sheets after 3 days with props fixed back, and the props after 7 days for spans up to 4.5 m or 14 days for longer spans.",
+          hi: "साधारण पोर्टलैंड सीमेंट के लिए IS 456 के अनुसार: तली की शीट 3 दिन बाद, प्रॉप वापस लगाकर, और प्रॉप 4.5 मीटर तक के स्पैन में 7 दिन बाद या उससे लंबे स्पैन में 14 दिन बाद।",
+        },
+      },
+      {
+        q: {
+          en: "When can beam props be removed?",
+          hi: "बीम के प्रॉप कब हटाएं?",
+        },
+        a: {
+          en: "After 14 days for beams spanning up to 6 m and 21 days for longer spans. The beam bottom sheets can come off after 7 days if the props are fixed back.",
+          hi: "6 मीटर तक के बीम में 14 दिन बाद और उससे लंबे स्पैन में 21 दिन बाद। प्रॉप वापस लगाने पर बीम की तली की शीट 7 दिन बाद हटाई जा सकती है।",
+        },
+      },
+      {
+        q: {
+          en: "Can I remove shuttering earlier if I use PPC cement?",
+          hi: "PPC सीमेंट में क्या शटरिंग जल्दी खोल सकते हैं?",
+        },
+        a: {
+          en: "No. PPC gains strength more slowly than ordinary cement and the IS 456 times above are for ordinary Portland cement, so keep the props longer or confirm the strength with cube tests and ask your engineer.",
+          hi: "नहीं। PPC साधारण सीमेंट से धीरे मज़बूती पाता है और ऊपर के IS 456 के समय साधारण पोर्टलैंड सीमेंट के हैं, इसलिए प्रॉप ज़्यादा दिन रखें या क्यूब टेस्ट से मज़बूती पक्की करें और अपने इंजीनियर से पूछें।",
+        },
+      },
+    ],
+  },
+  "red-bricks-vs-aac-blocks": {
+    sections: [
+      {
+        h: {
+          en: "How to decide for your house",
+          hi: "अपने घर के लिए कैसे चुनें",
+        },
+        body: [
+          {
+            en: "Look at four things: how many floors the frame must carry, the budget for the wall work, whether the walls face rain, and whether your mason has laid AAC before. AAC has air pockets, so it passes less heat than a solid brick wall of the same thickness, but the blocks must stay dry in storage and the outer walls need good plaster and waterproof paint. Red brick is more forgiving of rain and rough handling.",
+            hi: "चार बातें देखें: फ्रेम को कितनी मंज़िलें उठानी हैं, दीवार के काम का बजट, दीवारों पर बरसात आती है या नहीं, और आपके मिस्त्री ने AAC पहले लगाया है या नहीं। AAC में हवा की जेबें होती हैं, इसलिए उतनी ही मोटाई की ठोस ईंट की दीवार से कम गर्मी गुज़रती है, लेकिन ब्लॉक सूखे रखने होते हैं और बाहरी दीवारों पर अच्छा प्लास्टर और वॉटरप्रूफ पेंट चाहिए। लाल ईंट बरसात और खुरदरे इस्तेमाल को ज़्यादा झेल लेती है।",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "Which is cheaper, red brick or AAC blocks?",
+          hi: "लाल ईंट सस्ती है या AAC ब्लॉक?",
+        },
+        a: {
+          en: "In most cities the total wall cost comes out close. AAC saves on mortar and plaster and a little on the frame, while red brick can be cheaper per wall where bricks are made locally. Compare both for your own plan with the BOQ tool.",
+          hi: "ज़्यादातर शहरों में दीवार का कुल खर्च क़रीब-क़रीब बराबर आता है। AAC मसाले और प्लास्टर में और फ्रेम में थोड़ा बचाता है, जबकि जहां ईंट पास में बनती है वहां लाल ईंट की दीवार सस्ती पड़ सकती है। अपने नक्शे के लिए दोनों को BOQ टूल से मिलाएं।",
+        },
+      },
+      {
+        q: {
+          en: "Is AAC good for outer walls?",
+          hi: "क्या बाहरी दीवारों के लिए AAC ठीक है?",
+        },
+        a: {
+          en: "Yes, with good plaster and waterproof paint on the outside, and with the blocks kept dry before and during laying. Heavy fixings such as a geyser or kitchen cabinets need the right fasteners.",
+          hi: "हां, बाहर अच्छे प्लास्टर और वॉटरप्रूफ पेंट के साथ, और ब्लॉक लगाने से पहले और लगाते समय सूखे रखकर। गीज़र या किचन कैबिनेट जैसी भारी फिटिंग के लिए सही फास्टनर चाहिए।",
+        },
+      },
+    ],
+  },
+};
+
+export const questionExtra = (slug: string) => QUESTION_EXTRA[slug];

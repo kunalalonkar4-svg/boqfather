@@ -181,7 +181,7 @@ export const STAGES: Stage[] = [
       hi: "घर की नींव: चरण, गहराई और कंक्रीट डालने से पहले क्या जांचें",
     },
     metaTitle: {
-      en: "House Foundation Construction Steps and Checklist (G+1, India)",
+      en: "House Foundation Construction Steps and Checklist (India)",
       hi: "घर की नींव बनाने के चरण और चेकलिस्ट (G+1, भारत)",
     },
     description: {
@@ -755,7 +755,7 @@ export const STAGES: Stage[] = [
       hi: "घर का हैंडओवर: कमियों की सूची, आख़िरी बिल और कम्प्लीशन सर्टिफ़िकेट",
     },
     metaTitle: {
-      en: "House Handover Checklist: Snag List, Final Bill, Completion Certificate",
+      en: "House Handover Checklist: Snag List, Completion Certificate",
       hi: "घर हैंडओवर चेकलिस्ट: कमियों की सूची, आख़िरी बिल, कम्प्लीशन सर्टिफ़िकेट",
     },
     description: {

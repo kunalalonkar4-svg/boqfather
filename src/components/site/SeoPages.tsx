@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { calcHouse, QUALITY_RATES, ROOM_DEFS, RoomType } from "@/engine";
+import { calcHouse, LABOUR_RATES, LOCATION_FACTORS, QUALITY_RATES, ROOM_DEFS, RoomType, THUMB_RULES } from "@/engine";
 import {
   getQuestion,
   getTopic,
+  questionExtra,
   GUIDE_BASE,
   QUESTIONS,
   TOPICS,
@@ -32,6 +33,7 @@ import { CHECKLIST, CHECKLIST_COUNT, ytUrl } from "@/content/checklist";
 import { Checklist } from "./ChecklistClient";
 import { SiteFooter, SiteHeader } from "./Chrome";
 import { Byline } from "./Byline";
+import { EARLIER, STAGES } from "@/content/journey";
 import { JourneyRoadmap } from "./JourneyPages";
 import { PlotPlanPreview } from "./PlotPlanPreview";
 
@@ -241,10 +243,13 @@ export function Table({
   head,
   rows,
   caption,
+  left,
 }: {
   head: string[];
   rows: ReactNode[][];
   caption?: string;
+  /** Text columns: left-align every column instead of right-aligning the numbers. */
+  left?: boolean;
 }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-line bg-white shadow-[0_8px_24px_-18px_rgba(22,24,26,0.3)]">
@@ -257,7 +262,7 @@ export function Table({
                 key={h}
                 scope="col"
                 className={
-                  "px-4 py-2.5 font-semibold " + (i > 0 ? "text-right" : "")
+                  "px-4 py-2.5 font-semibold " + (i > 0 && !left ? "text-right" : "")
                 }
               >
                 {h}
@@ -273,7 +278,7 @@ export function Table({
                   key={j}
                   className={
                     "px-4 py-2.5 " +
-                    (j > 0 ? "text-right tabular-nums" : "font-medium")
+                    (j > 0 && !left ? "text-right tabular-nums" : "font-medium")
                   }
                 >
                   {c}
@@ -1167,9 +1172,14 @@ function CardList({
   );
 }
 
+/** Stage number on the 14-stage roadmap for the five early topics; the other guide pages are reference pages. */
+const JOURNEY_TOTAL = EARLIER.length + STAGES.length;
+const topicStage = (slug: string) => EARLIER.find((e) => e.slug === slug)?.n;
+
 export function GuidePage({ lang }: { lang: Lang }) {
   return (
     <Shell
+      byline
       lang={lang}
       path={GUIDE_BASE}
       crumbs={[{ name: guideName(lang) }]}
@@ -1214,9 +1224,11 @@ export function GuidePage({ lang }: { lang: Lang }) {
       <section className="flex flex-col gap-4">
         <H2>{L(lang, "Step by step", "क़दम-दर-क़दम")}</H2>
         <CardList
-          items={TOPICS.map((tp, i) => ({
+          items={TOPICS.map((tp) => ({
             href: langPath(lang, `${GUIDE_BASE}/${tp.slug}`),
-            tag: L(lang, `Step ${i + 1}`, `चरण ${i + 1}`),
+            tag: topicStage(tp.slug)
+              ? L(lang, `Stage ${topicStage(tp.slug)}`, `चरण ${topicStage(tp.slug)}`)
+              : L(lang, "Reference", "संदर्भ"),
             title: tp.title[lang],
             sub: tp.section.intro[lang],
           }))}
@@ -1333,6 +1345,162 @@ function GuideNext({ lang, slug }: { lang: Lang; slug: string }) {
   );
 }
 
+
+const QSIZES = [500, 800, 1000, 1200, 1500];
+const nIN = (v: number) => inr(Math.round(v));
+
+/** Tables for the question pages, built from the same engine as the calculators. */
+function QuestionTables({ lang, slug }: { lang: Lang; slug: string }) {
+  const wrap = (title: string, note: string | null, table: ReactNode) => (
+    <section className="flex max-w-3xl flex-col gap-3">
+      <H2>{title}</H2>
+      {table}
+      {note && <p className="text-[13px] leading-relaxed text-muted">{note}</p>}
+    </section>
+  );
+  if (slug === "construction-cost-per-sq-ft") {
+    const q = ["basic", "standard", "premium"] as const;
+    const qn = (k: string) =>
+      ({ basic: L(lang, "Basic", "बेसिक"), standard: L(lang, "Standard", "स्टैंडर्ड"), premium: L(lang, "Premium", "प्रीमियम") })[k]!;
+    return (
+      <>
+        {wrap(
+          L(lang, "Rate per sq ft by finish and city", "फ़िनिश और शहर के हिसाब से रेट प्रति sq ft"),
+          L(lang, "Material and labour together, on built-up area, 2026. Planning rates; your plan and finish decide the final figure.", "मटीरियल और लेबर मिलाकर, बिल्ट-अप एरिया पर, 2026। ये प्लानिंग रेट हैं; अंतिम रकम आपका नक्शा और फ़िनिश तय करेंगे।"),
+          <Table
+            caption={L(lang, "Rate per sq ft by finish and city", "फ़िनिश और शहर के हिसाब से रेट")}
+            head={[L(lang, "Finish", "फ़िनिश"), L(lang, "Small town", "छोटा शहर"), L(lang, "Tier-2 city", "टियर-2 शहर"), L(lang, "Metro", "मेट्रो")]}
+            rows={q.map((k) => [
+              qn(k),
+              `₹${nIN(QUALITY_RATES[k] * LOCATION_FACTORS.town)}`,
+              `₹${nIN(QUALITY_RATES[k])}`,
+              `₹${nIN(QUALITY_RATES[k] * LOCATION_FACTORS.metro)}`,
+            ])}
+          />,
+        )}
+        {wrap(
+          L(lang, "Cost by built-up area (tier-2 city)", "बिल्ट-अप एरिया के हिसाब से खर्च (टियर-2 शहर)"),
+          null,
+          <Table
+            caption={L(lang, "Cost by built-up area", "बिल्ट-अप एरिया के हिसाब से खर्च")}
+            head={[L(lang, "Built-up area", "बिल्ट-अप एरिया"), qn("basic"), qn("standard"), qn("premium")]}
+            rows={[800, 1000, 1200, 1500, 2000].map((n) => [
+              `${n} sq ft`,
+              ...q.map((k) => lakh(n * QUALITY_RATES[k], lang)),
+            ])}
+          />,
+        )}
+      </>
+    );
+  }
+  if (slug === "cement-steel-for-1000-sq-ft") {
+    const T = THUMB_RULES;
+    return wrap(
+      L(lang, "Material needed by built-up area (thumb rule)", "बिल्ट-अप एरिया के हिसाब से मटीरियल (थंब रूल)"),
+      L(lang, "Per sq ft of built-up area for an RCC framed house: cement 0.4 bag, steel 4 kg, sand 1.8 cft, aggregate 1.35 cft, bricks 8. Count all floors.", "RCC फ्रेम घर के लिए प्रति sq ft बिल्ट-अप: सीमेंट 0.4 बोरी, सरिया 4 किलो, रेत 1.8 cft, गिट्टी 1.35 cft, ईंट 8। सभी मंज़िलें गिनें।"),
+      <Table
+        caption={L(lang, "Material needed by built-up area", "बिल्ट-अप एरिया के हिसाब से मटीरियल")}
+        head={[L(lang, "Built-up area", "बिल्ट-अप एरिया"), L(lang, "Cement (bags)", "सीमेंट (बोरी)"), L(lang, "Steel (kg)", "सरिया (किलो)"), L(lang, "Sand (cft)", "रेत (cft)"), L(lang, "Aggregate (cft)", "गिट्टी (cft)"), L(lang, "Bricks", "ईंट")]}
+        rows={QSIZES.map((n) => [
+          `${n} sq ft`,
+          nIN(n * T.cement.perSqft),
+          nIN(n * T.steel.perSqft),
+          nIN(n * T.sand.perSqft),
+          nIN(n * T.aggregate.perSqft),
+          nIN(n * T.bricks.perSqft),
+        ])}
+      />,
+    );
+  }
+  if (slug === "labour-rate-per-sq-ft") {
+    const q = ["basic", "standard", "premium"] as const;
+    const qn = (k: string) =>
+      ({ basic: L(lang, "Basic", "बेसिक"), standard: L(lang, "Standard", "स्टैंडर्ड"), premium: L(lang, "Premium", "प्रीमियम") })[k]!;
+    return wrap(
+      L(lang, "Labour-only contract: rate and total", "सिर्फ़ लेबर ठेका: रेट और कुल रकम"),
+      L(lang, "Indicative, tier-2 city, built-up area. Metros are about 15% higher, small towns about 8% lower. Tiling, electrical, plumbing and painting are often separate contracts.", "अनुमानित, टियर-2 शहर, बिल्ट-अप एरिया पर। मेट्रो में लगभग 15% ज़्यादा, छोटे शहरों में लगभग 8% कम। टाइलिंग, बिजली, प्लंबिंग और पेंटिंग अक्सर अलग ठेके होते हैं।"),
+      <Table
+        caption={L(lang, "Labour-only contract rate and total", "सिर्फ़ लेबर ठेका रेट और कुल रकम")}
+        head={[L(lang, "Finish", "फ़िनिश"), L(lang, "Rate per sq ft", "रेट प्रति sq ft"), "1000 sq ft", "1200 sq ft", "1500 sq ft"]}
+        rows={q.map((k) => [
+          qn(k),
+          `₹${LABOUR_RATES[k]}`,
+          ...[1000, 1200, 1500].map((n) => lakh(n * LABOUR_RATES[k], lang)),
+        ])}
+      />,
+    );
+  }
+  if (slug === "house-construction-time") {
+    // weeks from the stage times in the answer above; the frame is counted once per floor
+    const rows: { label: string; a: number; b: number; floors?: boolean }[] = [
+      { label: L(lang, "Layout, excavation and footings", "लेआउट, खुदाई और फ़ूटिंग"), a: 3, b: 4 },
+      { label: L(lang, "Plinth", "प्लिंथ"), a: 2, b: 3 },
+      { label: L(lang, "Columns, beams and slab (each floor)", "कॉलम, बीम और स्लैब (हर मंज़िल)"), a: 4, b: 4, floors: true },
+      { label: L(lang, "Brickwork", "ईंट की चिनाई"), a: 4, b: 6 },
+      { label: L(lang, "Electrical, plumbing and plaster", "बिजली, प्लंबिंग और प्लास्टर"), a: 6, b: 8 },
+      { label: L(lang, "Flooring, doors, windows and painting", "फ़र्श, दरवाज़े-खिड़की और पेंटिंग"), a: 6, b: 8 },
+    ];
+    const total = (f: number) => {
+      const lo = rows.reduce((t, r) => t + r.a * (r.floors ? f : 1), 0);
+      const hi = rows.reduce((t, r) => t + r.b * (r.floors ? f : 1), 0);
+      return `${lo}–${hi}`;
+    };
+    return wrap(
+      L(lang, "Stage-wise time for a G+1 house", "G+1 घर का स्टेज-वार समय"),
+      L(lang, "Weeks, before monsoon, money and labour delays, and before curing days.", "हफ़्तों में, बरसात, पैसे और लेबर की देरी से पहले, और क्योरिंग के दिनों से पहले।"),
+      <Table
+        caption={L(lang, "Stage-wise time for a G+1 house", "G+1 घर का स्टेज-वार समय")}
+        head={[L(lang, "Stage", "स्टेज"), L(lang, "Weeks", "हफ़्ते")]}
+        rows={[
+          ...rows.map((r) => [r.label, r.a === r.b ? `${r.a}` : `${r.a}–${r.b}`]),
+          [L(lang, "Total, ground floor only (G)", "कुल, सिर्फ़ ग्राउंड फ़्लोर (G)"), total(1)],
+          [L(lang, "Total, ground + first floor (G+1)", "कुल, ग्राउंड + पहली मंज़िल (G+1)"), total(2)],
+        ]}
+      />,
+    );
+  }
+  if (slug === "slab-shuttering-removal-time") {
+    return wrap(
+      L(lang, "Minimum time before removing formwork (IS 456)", "शटरिंग हटाने से पहले का न्यूनतम समय (IS 456)"),
+      L(lang, "For ordinary Portland cement in normal weather. Cold weather, PPC or slag cement need longer; ask your engineer.", "साधारण पोर्टलैंड सीमेंट और सामान्य मौसम के लिए। सर्दी, PPC या स्लैग सीमेंट में ज़्यादा समय चाहिए; अपने इंजीनियर से पूछें।"),
+      <Table
+        left
+        caption={L(lang, "Minimum time before removing formwork", "शटरिंग हटाने से पहले का न्यूनतम समय")}
+        head={[L(lang, "Part", "हिस्सा"), L(lang, "Minimum time", "न्यूनतम समय")]}
+        rows={[
+          [L(lang, "Sides of columns, walls and beams", "कॉलम, दीवार और बीम की साइड"), L(lang, "16–24 hours", "16–24 घंटे")],
+          [L(lang, "Slab bottom sheets (props fixed back)", "स्लैब की तली की शीट (प्रॉप वापस लगाकर)"), L(lang, "3 days", "3 दिन")],
+          [L(lang, "Beam bottom sheets (props fixed back)", "बीम की तली की शीट (प्रॉप वापस लगाकर)"), L(lang, "7 days", "7 दिन")],
+          [L(lang, "Slab props, span up to 4.5 m", "स्लैब के प्रॉप, स्पैन 4.5 मी तक"), L(lang, "7 days", "7 दिन")],
+          [L(lang, "Slab props, span over 4.5 m", "स्लैब के प्रॉप, स्पैन 4.5 मी से ज़्यादा"), L(lang, "14 days", "14 दिन")],
+          [L(lang, "Beam props, span up to 6 m", "बीम के प्रॉप, स्पैन 6 मी तक"), L(lang, "14 days", "14 दिन")],
+          [L(lang, "Beam props, span over 6 m", "बीम के प्रॉप, स्पैन 6 मी से ज़्यादा"), L(lang, "21 days", "21 दिन")],
+        ]}
+      />,
+    );
+  }
+  if (slug === "red-bricks-vs-aac-blocks") {
+    return wrap(
+      L(lang, "Red brick and AAC side by side", "लाल ईंट और AAC आमने-सामने"),
+      null,
+      <Table
+        left
+        caption={L(lang, "Red brick and AAC compared", "लाल ईंट और AAC की तुलना")}
+        head={[L(lang, "Point", "बात"), L(lang, "Red brick", "लाल ईंट"), L(lang, "AAC block", "AAC ब्लॉक")]}
+        rows={[
+          [L(lang, "Weight of the wall", "दीवार का वज़न"), L(lang, "Heavy", "भारी"), L(lang, "About a third of brickwork", "चिनाई का लगभग एक तिहाई")],
+          [L(lang, "Load on footings and frame", "नींव और फ्रेम पर लोड"), L(lang, "More", "ज़्यादा"), L(lang, "Less, so a little less steel and concrete", "कम, इसलिए थोड़ा कम सरिया और कंक्रीट")],
+          [L(lang, "Speed of work", "काम की रफ़्तार"), L(lang, "Slower", "धीमी"), L(lang, "Faster, big blocks", "तेज़, बड़े ब्लॉक")],
+          [L(lang, "Mortar and plaster", "मसाला और प्लास्टर"), L(lang, "More", "ज़्यादा"), L(lang, "Less; needs block-jointing mortar", "कम; ब्लॉक-जॉइंटिंग मसाला चाहिए")],
+          [L(lang, "Wall fixings", "दीवार में फिटिंग"), L(lang, "Hold nails and fixings well", "कील और फिटिंग अच्छे से पकड़ती है"), L(lang, "Heavy fixings need the right fasteners", "भारी फिटिंग के लिए सही फास्टनर चाहिए")],
+          [L(lang, "Rain and storage", "बरसात और स्टोरेज"), L(lang, "Forgiving", "ज़्यादा सहनशील"), L(lang, "Keep dry; outside plaster and paint must be good", "सूखा रखें; बाहर प्लास्टर और पेंट अच्छा हो")],
+        ]}
+      />,
+    );
+  }
+  return null;
+}
+
 export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
   const path = `${GUIDE_BASE}/${slug}`;
   const crumbs = (title: string) => [
@@ -1341,7 +1509,7 @@ export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
   ];
   const tp = getTopic(slug);
   if (tp) {
-    const n = TOPICS.indexOf(tp) + 1;
+    const n = topicStage(tp.slug);
     return (
       <Shell
       byline
@@ -1352,11 +1520,13 @@ export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
         intro={
           <p>
             <span className="font-semibold text-amber-dark">
-              {L(
-                lang,
-                `Step ${n} of ${TOPICS.length}`,
-                `चरण ${n} / ${TOPICS.length}`,
-              )}
+              {n
+                ? L(
+                    lang,
+                    `Stage ${n} of ${JOURNEY_TOTAL}`,
+                    `चरण ${n} / ${JOURNEY_TOTAL}`,
+                  )
+                : L(lang, "Reference", "संदर्भ")}
               {" · "}
             </span>
             {tp.section.intro[lang]}
@@ -1440,7 +1610,10 @@ export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
       path={path}
       crumbs={crumbs(q.title[lang])}
       h1={q.title[lang]}
-      faqs={[{ q: q.faq.q[lang], a: q.faq.a[lang] }]}
+      faqs={[
+        { q: q.faq.q[lang], a: q.faq.a[lang] },
+        ...(questionExtra(slug)?.faqs ?? []).map((f) => ({ q: f.q[lang], a: f.a[lang] })),
+      ]}
       faqsHidden
       intro={null}
     >
@@ -1453,9 +1626,22 @@ export function GuideItemPage({ lang, slug }: { lang: Lang; slug: string }) {
         </p>
       </div>
       <Paras items={q.body} lang={lang} />
+      <QuestionTables lang={lang} slug={slug} />
+      {(questionExtra(slug)?.sections ?? []).map((sec) => (
+        <section key={sec.h.en} className="flex max-w-3xl flex-col gap-3">
+          <H2>{sec.h[lang]}</H2>
+          <Paras items={sec.body} lang={lang} />
+        </section>
+      ))}
       {q.tool && (
         <Cta href={langPath(lang, q.tool.path)}>{q.tool.label[lang]}</Cta>
       )}
+      {questionExtra(slug)?.faqs.length ? (
+        <Faqs
+          lang={lang}
+          faqs={questionExtra(slug)!.faqs.map((f) => ({ q: f.q[lang], a: f.a[lang] }))}
+        />
+      ) : null}
       <GuideNext lang={lang} slug={slug} />
     </Shell>
   );
