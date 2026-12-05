@@ -69,6 +69,7 @@ export function Shell({
   children: ReactNode;
 }) {
   const all: Crumb[] = [{ name: SITE_NAME, path: "/" }, ...crumbs];
+  const isGuide = path.startsWith(GUIDE_BASE);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -80,6 +81,21 @@ export function Shell({
         item: `${SITE_URL}${langPath(lang, c.path ?? path)}`,
       })),
     },
+    ...(isGuide
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: h1,
+            inLanguage: lang === "hi" ? "hi-IN" : "en-IN",
+            mainEntityOfPage: `${SITE_URL}${langPath(lang, path)}`,
+            datePublished: "2026-11-20",
+            dateModified: "2026-12-05",
+            author: { "@type": "Person", name: OWNER.name, url: `${SITE_URL}${langPath(lang, "about")}` },
+            publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+          },
+        ]
+      : []),
     ...(faqs?.length
       ? [
           {
@@ -141,6 +157,7 @@ export function Shell({
         </div>
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-12">
         <div className="flex flex-col gap-14">{children}</div>
+        {isGuide && <GuideRoadmap lang={lang} path={path} />}
         <aside className="mt-12 flex max-w-3xl items-start gap-4 rounded-xl border border-line bg-white p-5">
           <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-night text-[15px] font-extrabold text-white">KA</span>
           <p className="text-[14px] leading-relaxed text-body">
@@ -173,6 +190,55 @@ export function Shell({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
     </>
+  );
+}
+
+/** Every guide page links to the whole roadmap, so each stage page gets inbound links. */
+function GuideRoadmap({ lang, path }: { lang: XLang; path: string }) {
+  const l: Lang = lang === "hi" ? "hi" : "en";
+  const items = [
+    ...EARLIER.map((e) => ({ n: e.n, slug: e.slug, title: e.short[l] })),
+    ...STAGES.map((e) => ({ n: e.n, slug: e.slug, title: e.short[l] })),
+  ].sort((a, b) => a.n - b.n);
+  const extra = [
+    { slug: "checklist", title: L(l, "82-point site checklist with videos", "82 पॉइंट की साइट चेकलिस्ट, वीडियो के साथ") },
+    { slug: "contractor-agreement-format", title: L(l, "Contractor agreement format", "ठेकेदार एग्रीमेंट फ़ॉर्मेट") },
+    { slug: "contractor-agreement-sample", title: L(l, "Sample agreement", "सैंपल एग्रीमेंट") },
+  ];
+  return (
+    <nav aria-label={L(l, "House building roadmap", "घर बनाने का रोडमैप")} className="mt-12 max-w-3xl">
+      <h2 className="font-display text-[20px] font-extrabold tracking-tight">
+        {L(l, "The full house-building roadmap", "घर बनाने का पूरा रोडमैप")}
+      </h2>
+      <ol className="mt-3 grid gap-x-6 gap-y-1.5 text-[14px] sm:grid-cols-2">
+        {items.map((it) => {
+          const href = `${GUIDE_BASE}/${it.slug}`;
+          return (
+            <li key={it.slug}>
+              {href === path ? (
+                <span className="font-semibold text-ink">{it.n}. {it.title}</span>
+              ) : (
+                <Link href={langPath(lang, href)} className="text-steel hover:text-ink hover:underline">
+                  {it.n}. {it.title}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[14px]">
+        {extra.map((it) => {
+          const href = `${GUIDE_BASE}/${it.slug}`;
+          return href === path ? null : (
+            <li key={it.slug}>
+              <Link href={langPath(lang, href)} className="font-semibold text-steel hover:text-ink hover:underline">
+                {it.title}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
