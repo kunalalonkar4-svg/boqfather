@@ -1347,7 +1347,7 @@ function GuideNext({ lang, slug }: { lang: Lang; slug: string }) {
 
 
 const QSIZES = [500, 800, 1000, 1200, 1500];
-const nIN = (v: number) => inr(Math.round(v));
+const nIN = (v: number) => Math.round(v).toLocaleString("en-IN");
 
 /** Tables for the question pages, built from the same engine as the calculators. */
 function QuestionTables({ lang, slug }: { lang: Lang; slug: string }) {
