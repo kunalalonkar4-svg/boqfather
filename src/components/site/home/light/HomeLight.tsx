@@ -164,6 +164,29 @@ export function HomeLight({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        {/* how it works */}
+        <section className="border-b border-[#dbe8eb] bg-white" aria-labelledby="how-title">
+          <div className={`${wrap} py-8 sm:py-10`}>
+            <h2 id="how-title" className={`${serif} text-[22px] font-bold leading-tight sm:text-[26px]`}>{L(lang, "How Guniyo works", "Guniyo कैसे काम करता है")}</h2>
+            <ol className="mt-5 grid gap-4 sm:grid-cols-3">
+              {[
+                [L(lang, "Enter your plot or built-up area", "प्लॉट या बिल्ट-अप एरिया डालें"), L(lang, "Pick floors and finish quality. No sign-up needed.", "मंज़िलें और फ़िनिश क्वालिटी चुनें। साइन-अप की ज़रूरत नहीं।"), "house-construction-cost-calculator", L(lang, "Open the calculator", "कैलकुलेटर खोलें")],
+                [L(lang, "See the cost and item-wise BOQ", "खर्च और हर काम का BOQ देखें"), L(lang, "Change any rate, then download for your contractor.", "कोई भी रेट बदलें, फिर ठेकेदार के लिए डाउनलोड करें।"), "house-boq-estimate", L(lang, "Make a BOQ", "BOQ बनाएं")],
+                [L(lang, "Follow the guide while building", "बनाते समय गाइड फ़ॉलो करें"), L(lang, "14 stages, 82 site checks, each with videos.", "14 चरण, 82 साइट जांच, हर एक के वीडियो के साथ।"), "house-construction-guide", L(lang, "Read the guide", "गाइड पढ़ें")],
+              ].map(([title, text, href, cta], k) => (
+                <li key={href} className="flex gap-3 rounded-xl border border-[#dbe8eb] bg-[#f7fbfc] p-4">
+                  <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b5f6e] text-[15px] font-bold text-white">{k + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[17px] font-semibold leading-snug">{title}</span>
+                    <span className="mt-1 block text-[15px] leading-relaxed text-body">{text}</span>
+                    <Link href={langPath(lang, href)} className={`mt-2 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 ${teal}`}>{cta}</Link>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         <section id="features" className={`${wrap} scroll-mt-32 py-10 sm:py-12`} aria-labelledby="tool-choice-title">
           <h2 id="tool-choice-title" className={`${serif} text-[28px] sm:text-[34px]`}>{L(lang, "What would you like to do?", "आप क्या करना चाहते हैं?")}</h2>
           <p className="mt-2 text-[16px] leading-relaxed text-body">{L(lang, "Choose the tool that matches your next step. Not sure? Start with the house cost calculator.", "अपनी ज़रूरत का टूल चुनें। समझ नहीं आ रहा? पहले घर का खर्च कैलकुलेटर आज़माएं।")}</p>
@@ -187,10 +210,48 @@ export function HomeLight({ lang }: { lang: Lang }) {
           </ul>
         </section>
 
+        {/* watch how it is done */}
+        <section className="bg-[#f0f7f8]" aria-labelledby="watch-title">
+          <div className={`${wrap} py-14`}>
+            <h2 id="watch-title" className={`${serif} text-[26px] font-bold leading-tight sm:text-[32px]`}>
+              {L(lang, "Watch how each check is done", "हर जांच कैसे होती है, वीडियो में देखें")}
+            </h2>
+            <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[#444]">
+              {L(
+                lang,
+                `Every one of the ${CHECKLIST_COUNT} site checks opens YouTube videos of the same work, so you can see how it should look before you tell your mason.`,
+                `सभी ${CHECKLIST_COUNT} साइट जांचों में उसी काम के YouTube वीडियो खुलते हैं, ताकि मिस्त्री को बताने से पहले आप देख सकें कि काम कैसा दिखना चाहिए।`,
+              )}
+            </p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {videoChecks().map(({ pt, stage }) => (
+                <li key={pt.id}>
+                  <a
+                    href={ytUrl(pt)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-full flex-col gap-3 rounded-[8px] border border-[#cfe0e3] bg-white p-5 transition hover:border-[#0b5f6e] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5f6e]"
+                  >
+                    <span className="text-[13px] text-[#5a6b6f]">{stage[lang]}</span>
+                    <span className="text-[17px] font-semibold leading-snug">{pt.t[lang]}</span>
+                    <span className={`mt-auto inline-flex items-center gap-2 text-[14px] font-semibold ${teal}`}>
+                      <span aria-hidden="true" className="flex h-6 w-9 items-center justify-center rounded-[5px] bg-[#c4302b] text-[10px] text-white">▶</span>
+                      {L(lang, "Watch on YouTube", "YouTube पर देखें")}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Link href={langPath(lang, "house-construction-guide/checklist")} className={`${btnLine} mt-8`}>
+              {L(lang, `See all ${CHECKLIST_COUNT} checks with videos`, `सभी ${CHECKLIST_COUNT} जांच वीडियो के साथ देखें`)}
+            </Link>
+          </div>
+        </section>
+
         {/* step 1 */}
         <section className="bg-white">
           <div className={`${wrap} py-14`}>
-            <Step n={L(lang, "STEP 1", "चरण 1")} title={L(lang, "Start with a House Plan", "घर के नक्शे से शुरू करें")} text={L(lang, "Whether you have a plan already or need one, Guniyo takes you to the next step.", "नक्शा पहले से हो या चाहिए, Guniyo आपको अगले कदम तक ले जाता है।")} />
+            <Step n={L(lang, "THE PLAN", "नक्शा")} title={L(lang, "Start with a House Plan", "घर के नक्शे से शुरू करें")} text={L(lang, "Whether you have a plan already or need one, Guniyo takes you to the next step.", "नक्शा पहले से हो या चाहिए, Guniyo आपको अगले कदम तक ले जाता है।")} />
             <ul className="mt-10 grid gap-5 md:grid-cols-2">
               <Card
                 img={
@@ -245,7 +306,7 @@ export function HomeLight({ lang }: { lang: Lang }) {
         {/* step 2 */}
         <section className="bg-white">
           <div className={`${wrap} py-14`}>
-            <Step n={L(lang, "STEP 2", "चरण 2")} title={L(lang, "Review and Edit Your BOQ", "अपना BOQ देखें और बदलें")} text={L(lang, "Every item shows quantity, unit, rate and amount. Change any rate and every total updates.", "हर आइटम में मात्रा, यूनिट, रेट और रकम दिखती है। कोई भी रेट बदलें, हर टोटल बदल जाता है।")} />
+            <Step n={L(lang, "THE BOQ", "BOQ")} title={L(lang, "Review and Edit Your BOQ", "अपना BOQ देखें और बदलें")} text={L(lang, "Every item shows quantity, unit, rate and amount. Change any rate and every total updates.", "हर आइटम में मात्रा, यूनिट, रेट और रकम दिखती है। कोई भी रेट बदलें, हर टोटल बदल जाता है।")} />
             <ul className="mt-10 grid gap-5 md:grid-cols-3">
               <Card img={crop("boq-items", L(lang, "BOQ items with editable rates", "बदलने वाले रेट के साथ BOQ आइटम"), 1060, 400)} title={L(lang, "Item-wise BOQ", "आइटम-वार BOQ")} text={L(lang, "From excavation to painting, each item with its own rate you can edit.", "खुदाई से पेंटिंग तक, हर आइटम का अपना रेट जो आप बदल सकते हैं।")} />
               <Card img={crop("stages", L(lang, "Stage plan with materials to buy", "स्टेज प्लान, ख़रीदने वाला मटीरियल"), 1104, 400)} title={L(lang, "Stage-wise materials", "स्टेज-वार मटीरियल")} text={L(lang, "Know the cement, sand, aggregate and steel to buy before each stage.", "हर स्टेज से पहले ख़रीदने वाला सीमेंट, रेत, गिट्टी और सरिया जानें।")} />
@@ -257,7 +318,7 @@ export function HomeLight({ lang }: { lang: Lang }) {
         {/* step 3 */}
         <section className="bg-white">
           <div className={`${wrap} py-14`}>
-            <Step n={L(lang, "STEP 3", "चरण 3")} title={L(lang, "Download Reports for the Site", "साइट के लिए रिपोर्ट डाउनलोड करें")} text={L(lang, "Take the estimate to your contractor, your bank or your site.", "एस्टिमेट अपने ठेकेदार, बैंक या साइट तक ले जाएं।")} />
+            <Step n={L(lang, "THE REPORTS", "रिपोर्ट")} title={L(lang, "Download Reports for the Site", "साइट के लिए रिपोर्ट डाउनलोड करें")} text={L(lang, "Take the estimate to your contractor, your bank or your site.", "एस्टिमेट अपने ठेकेदार, बैंक या साइट तक ले जाएं।")} />
             <ul className="mt-10 grid gap-5 md:grid-cols-3">
               {[
                 [L(lang, "Measurement book", "मेज़रमेंट बुक"), L(lang, "Nos × L × B × H for every item, ready to check on site.", "हर आइटम के Nos × L × B × H, साइट पर जांचने के लिए तैयार।")],
@@ -270,44 +331,6 @@ export function HomeLight({ lang }: { lang: Lang }) {
                 <Card key={a} title={a} text={b} />
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* watch how it is done */}
-        <section className="bg-[#f0f7f8]" aria-labelledby="watch-title">
-          <div className={`${wrap} py-14`}>
-            <h2 id="watch-title" className={`${serif} text-[26px] font-bold leading-tight sm:text-[32px]`}>
-              {L(lang, "Watch how each check is done", "हर जांच कैसे होती है, वीडियो में देखें")}
-            </h2>
-            <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[#444]">
-              {L(
-                lang,
-                `Every one of the ${CHECKLIST_COUNT} site checks opens YouTube videos of the same work, so you can see how it should look before you tell your mason.`,
-                `सभी ${CHECKLIST_COUNT} साइट जांचों में उसी काम के YouTube वीडियो खुलते हैं, ताकि मिस्त्री को बताने से पहले आप देख सकें कि काम कैसा दिखना चाहिए।`,
-              )}
-            </p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {videoChecks().map(({ pt, stage }) => (
-                <li key={pt.id}>
-                  <a
-                    href={ytUrl(pt)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex h-full flex-col gap-3 rounded-[8px] border border-[#cfe0e3] bg-white p-5 transition hover:border-[#0b5f6e] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5f6e]"
-                  >
-                    <span className="text-[13px] text-[#5a6b6f]">{stage[lang]}</span>
-                    <span className="text-[17px] font-semibold leading-snug">{pt.t[lang]}</span>
-                    <span className={`mt-auto inline-flex items-center gap-2 text-[14px] font-semibold ${teal}`}>
-                      <span aria-hidden="true" className="flex h-6 w-9 items-center justify-center rounded-[5px] bg-[#c4302b] text-[10px] text-white">▶</span>
-                      {L(lang, "Watch on YouTube", "YouTube पर देखें")}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <Link href={langPath(lang, "house-construction-guide/checklist")} className={`${btnLine} mt-8`}>
-              {L(lang, `See all ${CHECKLIST_COUNT} checks with videos`, `सभी ${CHECKLIST_COUNT} जांच वीडियो के साथ देखें`)}
-            </Link>
           </div>
         </section>
 
