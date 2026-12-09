@@ -1,3 +1,4 @@
+import { FontCss } from "@/components/site/FontCss";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Script from "next/script";
@@ -43,17 +44,9 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin=""
         />
-        <link
-          rel="stylesheet"
+        <FontCss
+          id="gf-core"
           href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
         />
       </head>
       <body className="min-h-screen antialiased">

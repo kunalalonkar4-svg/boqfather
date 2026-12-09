@@ -8,6 +8,7 @@ import { EARLIER, STAGES } from "@/content/journey";
 import { STAGE_IMG } from "@/content/stageImages";
 import { t } from "@/i18n/ui";
 import { Lang, langPath, SITE_NAME, SITE_URL } from "@/lib/site";
+import { FontCss } from "../../FontCss";
 import { SiteFooter, SiteHeader } from "../../Chrome";
 
 const L = (lang: Lang, en: string, hi: string) => (lang === "hi" ? hi : en);
@@ -111,6 +112,10 @@ export function HomeLight({ lang }: { lang: Lang }) {
 
   return (
     <>
+      <FontCss
+        id="gf-home"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Merriweather:wght@300;400;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
+      />
       <SiteHeader lang={lang} altPath={langPath(lang === "en" ? "hi" : "en")} />
       <main lang={lang} className="overflow-x-clip bg-white text-ink">
         <section className="border-b border-[#dbe8eb] bg-[#f0f7f8]">
