@@ -133,6 +133,25 @@ export function HomeLight({ lang }: { lang: Lang }) {
                 <Link href={start} className={btnLine}>{L(lang, "Create detailed BOQ", "विस्तृत BOQ बनाएं")}</Link>
               </div>
               <p className="mt-4 text-[14px] leading-relaxed text-body">{L(lang, "No sign-up to try · Editable rates · Planning estimates", "आज़माने के लिए साइन-अप नहीं · रेट बदलें · प्लानिंग के लिए अनुमान")}</p>
+              <div className="mt-8 border-t border-[#dbe8eb] pt-6">
+                <h2 className={`${serif} text-[18px] font-bold leading-snug`}>{L(lang, "What you can do on Guniyo", "Guniyo पर आप क्या कर सकते हैं")}</h2>
+                <ul className="mt-3 grid gap-3">
+                  {([
+                    ["house-construction-cost-calculator", L(lang, "Get a quick house cost", "घर का खर्च तुरंत जानें"), L(lang, "Enter the built-up area and get a budget with cement, steel, sand and labour.", "बिल्ट-अप एरिया डालें और सीमेंट, सरिया, रेत व मज़दूरी के साथ बजट पाएं।")],
+                    ["house-boq-estimate", L(lang, "Build an item-wise BOQ", "आइटम-वार BOQ बनाएं"), L(lang, "Edit the rates for your city and download the quantities.", "अपने शहर के रेट बदलें और मात्रा डाउनलोड करें।")],
+                    ["calculators", L(lang, `Use ${CALCULATORS.length} calculators`, `${CALCULATORS.length} कैलकुलेटर इस्तेमाल करें`), L(lang, "Concrete, steel, bricks, paint and more, with the working shown.", "कंक्रीट, सरिया, ईंट, पेंट और बहुत कुछ, पूरे हिसाब के साथ।")],
+                    ["house-construction-guide", L(lang, "Follow the 14-stage guide", "14 चरणों की गाइड देखें"), L(lang, `Plot papers to handover, with ${CHECKLIST_COUNT} site checks and videos.`, `प्लॉट के कागज़ से हैंडओवर तक, ${CHECKLIST_COUNT} साइट जांच और वीडियो के साथ।`)],
+                  ] as [string, string, string][]).map(([slug, title, text]) => (
+                    <li key={slug} className="flex gap-3">
+                      <span aria-hidden="true" className={`${teal} mt-0.5 font-bold`}>✓</span>
+                      <div>
+                        <Link href={langPath(lang, slug)} className={`text-[16px] font-semibold underline underline-offset-4 ${teal}`}>{title}</Link>
+                        <p className="text-[14.5px] leading-relaxed text-body">{text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
             <div className="flex min-w-0 flex-col gap-4">
               <div className="rounded-xl border border-[#dbe8eb] bg-white p-4 shadow-sm">
