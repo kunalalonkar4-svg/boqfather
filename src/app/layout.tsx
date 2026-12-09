@@ -28,8 +28,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Hindi pages live under /hi/, but this single root layout is static, so set lang from the path before paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(/^\\/hi(\\/|$)/.test(location.pathname))document.documentElement.lang='hi';",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
