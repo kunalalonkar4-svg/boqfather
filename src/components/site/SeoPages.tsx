@@ -851,19 +851,19 @@ export const sqftTitle = (n: number, lang: Lang) =>
   );
 /** Short search-result title (under ~60 chars) with the rupee figure up front. */
 export const sqftMetaTitle = (n: number, lang: Lang) => {
-  const s = sqftCost(n)[1];
+  const [b, s, p] = sqftCost(n);
   return L(
     lang,
-    `${n} sq ft House Construction Cost: ${lakh(s.v.total, "en")} (2026)`,
-    `${n} स्क्वायर फीट मकान बनाने का खर्चा: ${lakh(s.v.total, "hi")} (2026)`,
+    `${n} sq ft House Cost: ${lakh(b.v.total, "en")} to ${lakh(p.v.total, "en")} (2026)`,
+    `${n} sq ft मकान का खर्चा: ${lakh(b.v.total, "hi")} से ${lakh(p.v.total, "hi")} (2026)`,
   );
 };
 export const sqftDescription = (n: number, lang: Lang) => {
   const [b, s, p] = sqftCost(n);
   return L(
     lang,
-    `A ${n} sq ft (${n} square feet) house costs about ${lakh(s.v.total, "en")} to build (${lakh(b.v.total, "en")}–${lakh(p.v.total, "en")} by finish). Cement, steel, sand, bricks and stage-wise cost.`,
-    `${n} स्क्वायर फीट (sq ft) मकान बनाने का खर्चा: लगभग ${lakh(s.v.total, "hi")} (${lakh(b.v.total, "hi")}–${lakh(p.v.total, "hi")})। सीमेंट, सरिया, रेत, ईंट और स्टेज-वार खर्च।`,
+    `How much does a ${n} sq ft house cost? About ${lakh(s.v.total, "en")} (${lakh(b.v.total, "en")} basic to ${lakh(p.v.total, "en")} premium). See cement, steel, sand, brick and labour needed, plus a free calculator.`,
+    `${n} sq ft मकान बनाने में कितना खर्चा? लगभग ${lakh(s.v.total, "hi")} (बेसिक ${lakh(b.v.total, "hi")} से प्रीमियम ${lakh(p.v.total, "hi")})। सीमेंट, सरिया, रेत, ईंट और मज़दूरी की मात्रा, साथ में फ़्री कैलकुलेटर।`,
   );
 };
 

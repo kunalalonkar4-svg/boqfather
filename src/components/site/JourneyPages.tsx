@@ -510,6 +510,13 @@ function StructPage({ lang, slug }: { lang: Lang; slug: string }) {
         <section className="flex flex-col gap-4">
           <H2>{L(lang, "More structure rules", "स्ट्रक्चर के और नियम")}</H2>
           <StructLinks lang={lang} current={slug} />
+          {slug === "shuttering-centering-props-removal-time" && (
+            <p className="max-w-3xl text-[15px] leading-relaxed text-body">
+              <Link href={gp(lang, "slab-shuttering-removal-time")} className="font-semibold underline decoration-amber decoration-2 underline-offset-4">
+                {L(lang, "Full table: when to remove slab and beam shuttering (IS 456)", "पूरी तालिका: स्लैब और बीम की शटरिंग कब हटाएं (IS 456)")}
+              </Link>
+            </p>
+          )}
           <p className="max-w-3xl text-[15px] leading-relaxed text-body">
             {L(lang, "These rules are used in stages 7 and 8 of the ", "ये नियम ")}
             <Link href={gp(lang, "rcc-column-beam-slab-construction-steps")} className="font-semibold underline decoration-amber decoration-2 underline-offset-4">

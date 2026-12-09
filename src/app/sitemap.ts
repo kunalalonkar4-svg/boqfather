@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = SITE_PATHS;
 
   // date of the last real site-wide change (SEO titles, byline, city tables, Cloudflare move); update it when pages change
-  const lastModified = new Date("2026-12-06");
+  const lastModified = new Date("2026-12-09");
   return paths.flatMap((p) => {
     const langs = XLANGS.filter((l) => hasPage(l, p));
     const languages = Object.fromEntries(langs.map((l) => [HREFLANG[l], `${SITE_URL}${langPath(l, p)}`]));

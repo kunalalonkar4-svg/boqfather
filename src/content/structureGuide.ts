@@ -271,11 +271,11 @@ export const STRUCT: StructPage[] = [
   {
     slug: "shuttering-centering-props-removal-time",
     short: t("Shuttering and props", "शटरिंग और प्रॉप"),
-    title: t("Shuttering and centering: setting up and when to remove it", "शटरिंग और सेंटरिंग: कैसे लगाएं और कब हटाएं"),
-    metaTitle: t("Shuttering, Centering and De-shuttering Time (IS 456) for Slab, Beam, Column", "शटरिंग, सेंटरिंग और डी-शटरिंग का समय (IS 456): स्लैब, बीम, कॉलम"),
+    title: t("Shuttering and centering: how to set up and check before the pour", "शटरिंग और सेंटरिंग: ढलाई से पहले कैसे लगाएं और जाँचें"),
+    metaTitle: t("Shuttering and Centering Checklist: Props, Level, Bracing Before Pour", "शटरिंग और सेंटरिंग चेकलिस्ट: प्रॉप, लेवल, ब्रेसिंग (ढलाई से पहले)"),
     description: t(
-      "How to check shuttering and props before concreting, and how many days to wait before removing them for columns, slab and beam as per IS 456.",
-      "ढलाई से पहले शटरिंग और प्रॉप कैसे जाँचें, और IS 456 के अनुसार कॉलम, स्लैब और बीम के लिए हटाने से पहले कितने दिन रुकें।",
+      "How to set up and check shuttering, props and centering before concreting: base, bracing, level, tight joints, oiling. Removal days are summarised, with a link to the full IS 456 table.",
+      "ढलाई से पहले शटरिंग, प्रॉप और सेंटरिंग कैसे लगाएं और जाँचें: आधार, ब्रेसिंग, लेवल, कसे जोड़, तेल। हटाने के दिनों का सार और पूरी IS 456 तालिका का लिंक।",
     ),
     lead: t(
       "Shuttering is the mould that holds wet concrete in shape. If it moves, leaks or is removed too early, the structure is damaged for life.",
