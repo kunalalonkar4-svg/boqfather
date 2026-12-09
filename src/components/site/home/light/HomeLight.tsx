@@ -119,8 +119,8 @@ export function HomeLight({ lang }: { lang: Lang }) {
       <SiteHeader lang={lang} altPath={langPath(lang === "en" ? "hi" : "en")} />
       <main lang={lang} className="overflow-x-clip bg-white text-ink">
         <section className="border-b border-[#dbe8eb] bg-[#f0f7f8]">
-          <div className={`${wrap} grid items-center gap-8 py-10 sm:py-14 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px]`}>
-            <div className="min-w-0">
+          <div className={`${wrap} grid items-start gap-8 py-10 sm:py-12 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px]`}>
+            <div className="min-w-0 lg:pt-2">
               <p className={`text-[14px] font-semibold ${teal}`}>{L(lang, "Free construction tools · English & Hindi", "मुफ़्त निर्माण टूल · हिंदी और अंग्रेज़ी")}</p>
               <h1 className={`${serif} mt-3 text-[34px] leading-[1.18] [text-wrap:balance] sm:text-[48px]`}>
                 {L(lang, "House Construction Cost Calculator & Item-wise BOQ", "घर बनाने का खर्च और मटीरियल का हिसाब")}
