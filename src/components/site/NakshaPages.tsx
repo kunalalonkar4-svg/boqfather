@@ -224,8 +224,8 @@ export const nakshaDescription = (slug: string, lang: Lang) => {
   const i = nakshaInfo(n);
   return L(
     lang,
-    `${nakshaTitle(n, "en")}: G+1 ${i.bhk}BHK, ${num(i.builtUp)} sq ft, drawn to scale with room sizes, Vastu check (${i.vastu.pct}%), and construction cost about ${lakh(i.total, "en")}. ${nakshaHinglish(n)}.`,
-    `${nakshaTitle(n, "hi")}: G+1 ${i.bhk}BHK, ${num(i.builtUp)} sq ft, स्केल पर, कमरों के साइज़, वास्तु जांच (${i.vastu.pct}%) और बनाने का खर्च लगभग ${lakh(i.total, "hi")}। ${nakshaHinglish(n)}।`,
+    `${nakshaTitle(n, "en")}: G+1 ${i.bhk}BHK, ${num(i.builtUp)} sq ft, room sizes, Vastu check (${i.vastu.pct}%), cost about ${lakh(i.total, "en")}. Free naksha PDF download.`,
+    `${nakshaTitle(n, "hi")}: G+1 ${i.bhk}BHK, ${num(i.builtUp)} sq ft, कमरों के साइज़, वास्तु जांच (${i.vastu.pct}%), खर्च लगभग ${lakh(i.total, "hi")}। नक्शा PDF मुफ़्त डाउनलोड।`,
   );
 };
 

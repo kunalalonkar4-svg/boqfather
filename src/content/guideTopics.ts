@@ -318,7 +318,7 @@ export const QUESTIONS: QuestionPage[] = [
     slug: "construction-cost-per-sq-ft",
     faq: faq("What is the house construction cost"),
     title: {
-      en: "House Construction Cost per Sq Ft in India (2026)",
+      en: "Cost per Sq Ft to Build a House in India (2026): Basic to Premium Rate",
       hi: "भारत में घर बनाने का खर्च per sq ft (2026)",
     },
     description: {

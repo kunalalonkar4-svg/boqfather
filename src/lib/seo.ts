@@ -3,6 +3,16 @@ import { hasPage, HREFLANG, langPath, OG_LOCALE, SITE_NAME, SITE_URL, XLANGS, ty
 
 export const DEFAULT_OG = "/og.png";
 
+/** Google shows about 155-160 characters: cut longer descriptions at a sentence end (or a word) so the ending is not lost mid-word. */
+export function fitDescription(d: string, max = 158): string {
+  if (d.length <= max) return d;
+  const cut = d.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("। "), cut.lastIndexOf("? "));
+  if (stop >= 90) return cut.slice(0, stop + 1);
+  const sp = cut.lastIndexOf(" ");
+  return `${cut.slice(0, sp > 60 ? sp : max).replace(/[,;:—–-]\s*$/, "")}…`;
+}
+
 /** Page metadata with canonical URL and hreflang alternates for English / Hindi. */
 export function pageMeta(opts: {
   lang: XLang;
@@ -19,9 +29,10 @@ export function pageMeta(opts: {
     opts.title.length > 62 && opts.title.endsWith(SUFFIX)
       ? opts.title.slice(0, -SUFFIX.length)
       : opts.title;
+  const description = fitDescription(opts.description);
   return {
     title,
-    description: opts.description,
+    description,
     alternates: {
       canonical: url,
       languages: {
@@ -33,7 +44,7 @@ export function pageMeta(opts: {
     },
     openGraph: {
       title,
-      description: opts.description,
+      description,
       url,
       siteName: SITE_NAME,
       locale: OG_LOCALE[opts.lang],
@@ -44,7 +55,7 @@ export function pageMeta(opts: {
       card: "summary_large_image",
       images: [`${SITE_URL}${opts.image ?? DEFAULT_OG}`],
       title,
-      description: opts.description,
+      description,
     },
   };
 }

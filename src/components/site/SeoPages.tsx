@@ -855,7 +855,7 @@ export const sqftMetaTitle = (n: number, lang: Lang) => {
   return L(
     lang,
     `${n} sq ft House Cost: ${lakh(b.v.total, "en")} to ${lakh(p.v.total, "en")} (2026)`,
-    `${n} sq ft घर बनाने में कितना खर्चा? ${lakh(b.v.total, "hi")} से ${lakh(p.v.total, "hi")} (2026)`,
+    `${n} sq ft घर बनाने में कितना खर्चा? ${lakh(b.v.total, "hi")}–${lakh(p.v.total, "hi")} (2026)`,
   );
 };
 export const sqftDescription = (n: number, lang: Lang) => {
@@ -938,6 +938,30 @@ export function SqftPage({ lang, n }: { lang: Lang; n: number }) {
         lang,
         `About ${num(mat("steel").qty)} kg (${num(mat("steel").qty / 1000, 1)} tonnes) at 4 kg per sq ft for an RCC framed house. The structural drawing and bar bending schedule give the exact figure.`,
         `RCC फ़्रेम घर में 4 किलो प्रति sq ft से लगभग ${num(mat("steel").qty)} किलो (${num(mat("steel").qty / 1000, 1)} टन)। सही आंकड़ा स्ट्रक्चरल ड्रॉइंग और BBS से निकलता है।`,
+      ),
+    },
+    {
+      q: L(
+        lang,
+        `How much aggregate (gitti) is needed for ${n} sq ft? (${n} sq ft me kitna gitti lagega)`,
+        `${n} sq ft में कितनी गिट्टी लगेगी?`,
+      ),
+      a: L(
+        lang,
+        `About ${num(mat("aggregate").qty)} cft of aggregate (1.35 cft per sq ft of built-up area) for foundation, columns, beams and slab together.`,
+        `नींव, कॉलम, बीम और छत मिलाकर लगभग ${num(mat("aggregate").qty)} cft गिट्टी (बिल्ट-अप के प्रति sq ft 1.35 cft)।`,
+      ),
+    },
+    {
+      q: L(
+        lang,
+        `How much sand and how many bricks are needed for ${n} sq ft? (${n} sq ft me kitni ret aur eent lagegi)`,
+        `${n} sq ft में कितनी रेत और ईंट लगेगी?`,
+      ),
+      a: L(
+        lang,
+        `About ${num(mat("sand").qty)} cft of sand and ${num(mat("bricks").qty)} bricks (1.816 cft and 8 bricks per sq ft of built-up area), for concrete, brickwork and plaster.`,
+        `कंक्रीट, चिनाई और प्लास्टर मिलाकर लगभग ${num(mat("sand").qty)} cft रेत और ${num(mat("bricks").qty)} ईंट (बिल्ट-अप के प्रति sq ft 1.816 cft रेत और 8 ईंट)।`,
       ),
     },
     {
