@@ -855,15 +855,15 @@ export const sqftMetaTitle = (n: number, lang: Lang) => {
   return L(
     lang,
     `${n} sq ft House Cost: ${lakh(b.v.total, "en")} to ${lakh(p.v.total, "en")} (2026)`,
-    `${n} sq ft मकान का खर्चा: ${lakh(b.v.total, "hi")} से ${lakh(p.v.total, "hi")} (2026)`,
+    `${n} sq ft घर बनाने में कितना खर्चा? ${lakh(b.v.total, "hi")} से ${lakh(p.v.total, "hi")} (2026)`,
   );
 };
 export const sqftDescription = (n: number, lang: Lang) => {
   const [b, s, p] = sqftCost(n);
   return L(
     lang,
-    `How much does a ${n} sq ft house cost? About ${lakh(s.v.total, "en")} (${lakh(b.v.total, "en")} basic to ${lakh(p.v.total, "en")} premium). See cement, steel, sand, brick and labour needed, plus a free calculator.`,
-    `${n} sq ft मकान बनाने में कितना खर्चा? लगभग ${lakh(s.v.total, "hi")} (बेसिक ${lakh(b.v.total, "hi")} से प्रीमियम ${lakh(p.v.total, "hi")})। सीमेंट, सरिया, रेत, ईंट और मज़दूरी की मात्रा, साथ में फ़्री कैलकुलेटर।`,
+    `A ${n} sq ft house costs about ${lakh(s.v.total, "en")} (${lakh(b.v.total, "en")} basic to ${lakh(p.v.total, "en")} premium). Cement, steel, sand, brick and labour quantities, plus a free calculator.`,
+    `${n} sq ft घर बनाने में लगभग ${lakh(s.v.total, "hi")} खर्चा (बेसिक ${lakh(b.v.total, "hi")} से प्रीमियम ${lakh(p.v.total, "hi")})। सीमेंट, सरिया, रेत, ईंट, मज़दूरी की मात्रा और फ़्री कैलकुलेटर।`,
   );
 };
 
